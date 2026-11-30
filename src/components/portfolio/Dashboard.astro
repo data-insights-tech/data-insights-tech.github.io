@@ -1,0 +1,344 @@
+---
+import { SITE } from "../../site-config";
+import ThemeChangeCard from "../ThemeChangeCard.astro";
+
+const focusAreas = [
+  "Behavioral Health",
+  "Population Health",
+  "Health Equity & SDOH",
+  "Quality & Compliance",
+  "Program Planning & Evaluation",
+  "Data & Decision Support"
+];
+---
+
+<div class="portfolio-dashboard">
+  <header class="portfolio-nav">
+    <a href="/" class="brand">
+      <strong>Data Insights</strong>
+      <small>Public Health · Data · Impact</small>
+    </a>
+
+    <nav aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#resources">Resources</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <a class="outline" href={SITE.links.github}>
+      GitHub
+    </a>
+  </header>
+
+  <main class="dashboard-grid">
+    <section class="panel hero" id="about">
+      <small>PUBLIC HEALTH · DATA · RESEARCH</small>
+      <h1>{SITE.author.fullName}</h1>
+      <p class="subtitle">Public Health & Data Analytics</p>
+      <p>
+        Bridging public health, data, and community
+        wellness through evidence-based,
+        people-centered solutions.
+      </p>
+      <a class="action" href="#research">
+        Explore my work →
+      </a>
+    </section>
+
+    <section class="panel education">
+      <h2>Education</h2>
+      <h3>Master of Public Health</h3>
+      <p>Western Governors University · In progress</p>
+      <hr />
+      <h3>B.S. Public Health</h3>
+      <p>Western Governors University · 2026</p>
+    </section>
+
+    <section class="panel skills">
+      <h2>Core Focus</h2>
+      <div class="chips">
+        {focusAreas.map(area => <span>{area}</span>)}
+        <span>Research Methods</span>
+        <span>Applied Statistics</span>
+      </div>
+    </section>
+
+    <section class="panel research" id="research">
+      <h2>Research & Analysis</h2>
+      <p>Public health research, statistical analysis,
+        and evidence-based decision-making.</p>
+    </section>
+
+    <section class="panel insights">
+      <h2>Data Insights</h2>
+      <p>Interactive visualizations and analytical projects.</p>
+    </section>
+
+    <section class="panel focus">
+      <h2>Focused Areas</h2>
+      <ul>
+        {focusAreas.map(area => <li>{area}</li>)}
+      </ul>
+    </section>
+
+    <section class="panel projects" id="projects">
+      <h2>Featured Projects</h2>
+      <div class="project-grid">
+        <article>
+          <small>PROGRAM PLANNING</small>
+          <h3>Bartow Pathways to Mental Wellness</h3>
+        </article>
+        <article>
+          <small>DATA ANALYSIS</small>
+          <h3>Immunization Clinic Budget Analysis</h3>
+        </article>
+        <article>
+          <small>POPULATION HEALTH</small>
+          <h3>SDOH & Health Disparities</h3>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel quote">
+      <blockquote>
+        Data tells the story,<br />
+        but people are the purpose.
+      </blockquote>
+    </section>
+
+    <section class="panel resources" id="resources">
+      <h2>Resources & Appearance</h2>
+      <ThemeChangeCard />
+    </section>
+
+    <section class="panel contact" id="contact">
+      <h2>Connect</h2>
+      <a href={`mailto:${SITE.links.email}`}>
+        {SITE.links.email}
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    Built with Astro · Based on
+    <a href="https://github.com/Ladvace/astro-bento-portfolio">
+      Astro Bento Portfolio
+    </a>
+  </footer>
+</div>
+
+<style>
+  .portfolio-dashboard {
+    width: 100%;
+    min-height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+    color: #f5f3ff;
+    background:
+      radial-gradient(ellipse at 10% 20%, #20384e, transparent 45%),
+      radial-gradient(ellipse at 95% 10%, #302042, transparent 45%),
+      #090e19;
+  }
+
+  .portfolio-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 12px 16px 28px;
+  }
+
+  .brand strong {
+    display: block;
+    font-size: 24px;
+  }
+
+  .brand small {
+    color: #c4b5fd;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    color: #c4b5fd;
+  }
+
+  .dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 1600px;
+    margin: auto;
+  }
+
+  .panel {
+    padding: 26px;
+    border: 1px solid #a6a0e04d;
+    border-radius: 22px;
+    background: linear-gradient(
+      135deg, #ffffff12, #8882ba12
+    );
+    box-shadow: inset 0 1px 1px #ffffff20,
+      0 12px 35px #00000020;
+    backdrop-filter: blur(18px);
+    transition: transform .25s, border-color .25s;
+  }
+
+  .panel:hover {
+    transform: translateY(-3px);
+    border-color: #b9a0ef;
+  }
+
+  .hero {
+    grid-column: span 5;
+    grid-row: span 2;
+    min-height: 390px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: linear-gradient(
+      145deg, #24465d80, #1a173e90
+    );
+  }
+
+  h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(36px, 4vw, 64px);
+    line-height: 1.1;
+    margin: 20px 0;
+  }
+
+  h2 {
+    font-size: 22px;
+    margin: 0 0 20px;
+  }
+
+  h3 {
+    font-size: 17px;
+    margin: 12px 0 6px;
+  }
+
+  p {
+    line-height: 1.6;
+    color: #dedbeb;
+  }
+
+  small {
+    color: #c4b5fd;
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid #ffffff20;
+    margin: 18px 0;
+  }
+
+  .subtitle {
+    font-size: 19px;
+    font-weight: 600;
+  }
+
+  .education { grid-column: span 3; }
+  .skills { grid-column: span 4; }
+  .research { grid-column: span 4; }
+  .insights { grid-column: span 3; }
+  .focus { grid-column: span 3; }
+  .projects { grid-column: span 6; }
+  .quote { grid-column: span 3; }
+  .resources { grid-column: span 6; }
+  .contact { grid-column: span 6; }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .chips span {
+    background: #b6adf01c;
+    border: 1px solid #b6adf025;
+    border-radius: 30px;
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+
+  .action, .outline {
+    display: inline-block;
+    width: fit-content;
+    border-radius: 30px;
+    padding: 12px 22px;
+    margin-top: 14px;
+  }
+
+  .action {
+    background: linear-gradient(110deg, #bf95ed, #999cf7);
+    color: #101020;
+    font-weight: 700;
+  }
+
+  .outline {
+    border: 1px solid #b9a0ef;
+  }
+
+  li {
+    margin: 14px 0;
+  }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  article {
+    padding: 18px;
+    border: 1px solid #ffffff20;
+    border-radius: 14px;
+    background: #11182780;
+  }
+
+  blockquote {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-style: italic;
+    line-height: 1.5;
+    margin: 20px 0;
+  }
+
+  footer {
+    padding: 30px 10px 10px;
+    text-align: center;
+    font-size: 12px;
+    color: #b5afc8;
+  }
+
+  @media (max-width: 1000px) {
+    .panel { grid-column: span 6; }
+    .hero, .projects { grid-column: span 12; }
+  }
+
+  @media (max-width: 600px) {
+    .portfolio-dashboard { padding: 12px; }
+    .panel { grid-column: span 12; padding: 22px; }
+    .project-grid { grid-template-columns: 1fr; }
+    nav { gap: 14px; font-size: 14px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .panel { transition: none; }
+    .panel:hover { transform: none; }
+  }
+</style>
