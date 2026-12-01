@@ -11,6 +11,8 @@ import svelte from "@astrojs/svelte";
 
 import { unified } from "@astrojs/markdown-remark";
 
+import mdx from "@astrojs/mdx";
+
 const envSiteUrl = process.env.SITE_URL ?? "https://data-insights.tech/";
 const site = envSiteUrl.endsWith("/") ? envSiteUrl : `${envSiteUrl}/`;
 const siteNoTrailingSlash = site.endsWith("/") ? site.slice(0, -1) : site;
@@ -59,21 +61,14 @@ export default defineConfig({
     },
   ],
   site,
-  integrations: [
-    sitemap({
-      filter: (page) => !page.includes("/guestbook/login"),
-    }),
-    robotsTxt({
-      sitemap: [
-        `${siteNoTrailingSlash}/sitemap-index.xml`,
-        `${siteNoTrailingSlash}/sitemap-0.xml`,
-      ],
-    }),
-    solidJs(),
-    UnoCSS({ injectReset: true }),
-    icon(),
-    svelte(),
-  ],
+  integrations: [sitemap({
+    filter: (page) => !page.includes("/guestbook/login"),
+  }), robotsTxt({
+    sitemap: [
+      `${siteNoTrailingSlash}/sitemap-index.xml`,
+      `${siteNoTrailingSlash}/sitemap-0.xml`,
+    ],
+  }), solidJs(), UnoCSS({ injectReset: true }), icon(), svelte(), mdx()],
   markdown: {
     processor: unified({
       remarkPlugins: [remarkReadingTime],

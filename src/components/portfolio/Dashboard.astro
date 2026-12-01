@@ -1,5 +1,21 @@
 ---
 import { SITE } from "../../site-config";
+import ResearchChart from "../visualizations/ResearchChart.astro";
+import {
+  ChartNoAxesColumnIncreasing,
+  GraduationCap,
+  Layers,
+  TrendingUp,
+  Target,
+  FolderOpen,
+  Home,
+  UserRound,
+  BookOpen,
+  CalendarDays,
+  Mail,
+  Github,
+  Settings
+} from "lucide-astro";
 import ThemeChangeCard from "../ThemeChangeCard.astro";
 
 const focusAreas = [
@@ -15,21 +31,21 @@ const focusAreas = [
 <div class="portfolio-dashboard">
   <header class="portfolio-nav">
     <a href="/" class="brand">
-      <strong>Data Insights</strong>
+      <strong><ChartNoAxesColumnIncreasing size={30} /> Data Insights</strong>
       <small>Public Health · Data · Impact</small>
     </a>
 
     <nav aria-label="Main navigation">
-      <a href="/">Home</a>
-      <a href="#about">About</a>
-      <a href="#research">Research</a>
-      <a href="#projects">Projects</a>
-      <a href="#resources">Resources</a>
-      <a href="#contact">Contact</a>
+      <a href="/"><Home size={17} /> Home</a>
+      <a href="#about"><UserRound size={17} /> About</a>
+      <a href="#research"><BookOpen size={17} /> Research</a>
+      <a href="#projects"><CalendarDays size={17} /> Projects</a>
+      <a href="#resources"><Layers size={17} /> Resources</a>
+      <a href="#contact"><Mail size={17} /> Contact</a>
     </nav>
 
     <a class="outline" href={SITE.links.github}>
-      GitHub
+      <Github size={19} /> Connect
     </a>
   </header>
 
@@ -49,7 +65,7 @@ const focusAreas = [
     </section>
 
     <section class="panel education">
-      <h2>Education</h2>
+      <h2><GraduationCap size={27} /> Education</h2>
       <h3>Master of Public Health</h3>
       <p>Western Governors University · In progress</p>
       <hr />
@@ -58,7 +74,7 @@ const focusAreas = [
     </section>
 
     <section class="panel skills">
-      <h2>Core Focus</h2>
+      <h2><Layers size={27} /> Core Focus</h2>
       <div class="chips">
         {focusAreas.map(area => <span>{area}</span>)}
         <span>Research Methods</span>
@@ -67,25 +83,51 @@ const focusAreas = [
     </section>
 
     <section class="panel research" id="research">
-      <h2>Research & Analysis</h2>
-      <p>Public health research, statistical analysis,
-        and evidence-based decision-making.</p>
+      <h2><TrendingUp size={27} /> Research & Analysis</h2>
+      <small>FEATURED ACADEMIC RESEARCH</small>
+      <h3>Smartphone Usage and Obesity</h3>
+      <p>Exploring the relationship between digital behavior
+      and population health outcomes.</p>
+      <div class="chips">
+        <span>Digital Health</span>
+        <span>Obesity</span>
+        <span>Behavioral Research</span>
+      </div>
     </section>
 
     <section class="panel insights">
-      <h2>Data Insights</h2>
-      <p>Interactive visualizations and analytical projects.</p>
+      <h2><ChartNoAxesColumnIncreasing size={27} /> Data Insights</h2>
+      <p>Interactive visualization preview</p>
+      <ResearchChart
+        title="Interactive chart demonstration"
+        data={[{
+          x: [1, 2, 3, 4, 5, 6],
+          y: [12, 18, 15, 26, 23, 32],
+          type: "scatter",
+          mode: "lines+markers",
+          line: { color: "#b9a0ef", width: 3 },
+          marker: { size: 7 }
+        }]}
+        layout={{
+          height: 160,
+          xaxis: { title: { text: "Sample X" } },
+          yaxis: { title: { text: "Sample Y" } }
+        }}
+      />
+      <small>Illustrative data — visualization test only.</small>
     </section>
 
     <section class="panel focus">
-      <h2>Focused Areas</h2>
+      <h2><Target size={27} /> Professional Credentials</h2>
       <ul>
-        {focusAreas.map(area => <li>{area}</li>)}
+        <li>Certified Peer Specialist (CPS-MH)</li>
+          <li>Forensic Peer Mentor (FPM)</li>
+          <li>Georgia Notary Public</li>
       </ul>
     </section>
 
     <section class="panel projects" id="projects">
-      <h2>Featured Projects</h2>
+      <h2><FolderOpen size={27} /> Featured Projects</h2>
       <div class="project-grid">
         <article>
           <small>PROGRAM PLANNING</small>
@@ -110,12 +152,12 @@ const focusAreas = [
     </section>
 
     <section class="panel resources" id="resources">
-      <h2>Resources & Appearance</h2>
+      <h2><Settings size={27} /> Resources & Appearance</h2>
       <ThemeChangeCard />
     </section>
 
     <section class="panel contact" id="contact">
-      <h2>Connect</h2>
+      <h2><Mail size={27} /> Connect</h2>
       <a href={`mailto:${SITE.links.email}`}>
         {SITE.links.email}
       </a>
@@ -341,4 +383,104 @@ const focusAreas = [
     .panel { transition: none; }
     .panel:hover { transform: none; }
   }
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+  }
+
+  h2 svg, .brand svg {
+    color: #c4b5fd;
+    flex-shrink: 0;
+  }
+
+  .brand strong, nav a, .outline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  nav a {
+    padding: 10px 14px;
+    border-radius: 30px;
+    transition: background .2s;
+  }
+
+  nav a:first-child {
+    background: #a99af238;
+  }
+
+  nav a:hover {
+    background: #a99af225;
+  }
+
+  .portfolio-nav .outline {
+    margin-top: 0;
+  }
+
+  .hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+      radial-gradient(ellipse at 90% 10%, #7565b83b, transparent 55%),
+      radial-gradient(ellipse at 10% 90%, #347d9633, transparent 60%),
+      linear-gradient(145deg, #20384e, #17152e);
+  }
+
+  .panel {
+    box-shadow:
+      inset 0 1px 0 #ffffff18,
+      0 8px 32px #00000030;
+  }
+
+  .project-grid article {
+    transition: transform .25s, border-color .25s;
+  }
+
+  .project-grid article:hover {
+    transform: translateY(-4px);
+    border-color: #b9a0ef;
+  }
+
+
+  .hero {
+    background:
+      linear-gradient(90deg,
+        rgba(13, 23, 40, 0.94),
+        rgba(20, 23, 45, 0.48)),
+      url('/images/portfolio/atlanta-skyline.webp')
+      center center / cover no-repeat;
+  }
+
+
+
+  @media (min-width: 1100px) {
+    .dashboard-grid {
+      gap: 12px;
+    }
+
+    .panel {
+      padding: 20px;
+    }
+
+    .hero {
+      min-height: 390px;
+    }
+
+    h2 {
+      margin-bottom: 12px;
+    }
+
+    hr {
+      margin: 12px 0;
+    }
+
+    .chips {
+      gap: 6px;
+    }
+  }
+
 </style>

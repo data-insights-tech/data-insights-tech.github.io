@@ -1,5 +1,5 @@
 ---
-import Card from "./Card/index.astro";
+
 import { cssVars, frameVars } from "../lib/nine-slice";
 import { AVATAR_THEMES } from "../lib/avatar-sprite.mjs";
 
@@ -15,8 +15,8 @@ const SWATCH: Record<string, string> = {
 };
 ---
 
-<Card colSpan="md:col-span-1" rowSpan="md:row-span-1" padding="p-4">
-  <div class="flex flex-col items-center justify-center h-full gap-2">
+<div class="theme-selector">
+  <div class="flex flex-col items-center justify-center gap-2">
     <div class="theme-colors flex items-center gap-3" style={swatchVars}>
       {
         AVATAR_THEMES.map(({ theme, name }) => (
@@ -29,9 +29,15 @@ const SWATCH: Record<string, string> = {
       }
     </div>
   </div>
-</Card>
+</div>
 
 <style>
+  .theme-selector {
+    width: 100%;
+    padding: 12px 0;
+    box-sizing: border-box;
+  }
+
   .theme-btn {
     outline: none;
     box-shadow: 0 0 0 2px transparent;

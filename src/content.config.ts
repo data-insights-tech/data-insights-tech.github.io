@@ -6,12 +6,12 @@ import { rssSchema } from "@astrojs/rss";
 const dataDir = process.env.DEMO === "true" ? "./src/data/demo" : "./src/data";
 
 const blog = defineCollection({
-  loader: glob({ pattern: "**/[^_]*.md", base: `${dataDir}/blog` }),
+  loader: glob({ pattern: "**/[^_]*.{md,mdx}", base: `${dataDir}/blog` }),
   schema: rssSchema,
 });
 
 const works = defineCollection({
-  loader: glob({ pattern: "**/[^_]*.md", base: `${dataDir}/works` }),
+  loader: glob({ pattern: "**/[^_]*.{md,mdx}", base: `${dataDir}/works` }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
