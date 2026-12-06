@@ -1,0 +1,262 @@
+<section class="regression-calculator">
+  <h3>Correlation & Regression Calculator</h3>
+  <p>Enter paired numerical observations in the same order.</p>
+
+  <div class="reg-inputs">
+    <label>
+      Independent variable (X)
+      <textarea data-x rows="4">1, 2, 3, 4, 5, 6, 7, 8</textarea>
+    </label>
+
+    <label>
+      Dependent variable (Y)
+      <textarea data-y rows="4">22, 24, 23, 27, 26, 29, 28, 32</textarea>
+    </label>
+  </div>
+
+  <div class="reg-actions">
+    <button type="button" data-run>Analyze data</button>
+    <button type="button" data-reset>Reset</button>
+  </div>
+
+  <p data-status role="status"></p>
+  <div class="reg-results" aria-live="polite"></div>
+  <p data-equation></p>
+  <div class="reg-chart"></div>
+
+  <small>
+    Uses Pearson correlation and ordinary least squares regression.
+    Association does not establish causation.
+    Calculations are performed locally in your browser.
+  </small>
+</section>
+
+<script>
+  import { linearRegression } from "../../lib/statistics/regression";
+
+  function initializeRegression() {
+    document.querySelectorAll<HTMLElement>(
+      ".regression-calculator:not([data-ready])"
+    ).forEach(container => {
+      container.dataset.ready = "true";
+
+      const xInput = container.querySelector<HTMLTextAreaElement>("[data-x]")!;
+      const yInput = container.querySelector<HTMLTextAreaElement>("[data-y]")!;
+      const status = container.querySelector<HTMLElement>("[data-status]")!;
+      const results = container.querySelector<HTMLElement>(".reg-results")!;
+      const equation = container.querySelector<HTMLElement>("[data-equation]")!;
+      const chart = container.querySelector<HTMLElement>(".reg-chart")!;
+
+      let revision = 0;
+
+      function parse(value: string) {
+        if (!value.trim()) return [];
+        return value.trim().split(/[,\s]+/).map(Number);
+      }
+
+      async function calculate() {
+        const current = ++revision;
+        results.replaceChildren();
+        equation.textContent = "";
+        chart.hidden = true;
+
+        try {
+          const x = parse(xInput.value);
+          const y = parse(yInput.value);
+          const r = linearRegression(x, y);
+
+          const metrics = [
+            ["Observations", r.n],
+            ["Pearson correlation", r.correlation],
+            ["R-squared", r.rSquared],
+            ["Slope", r.slope],
+            ["Intercept", r.intercept]
+          ] as const;
+
+          for (const [label, value] of metrics) {
+            const card = document.createElement("div");
+            card.className = "reg-metric";
+
+            const name = document.createElement("span");
+            name.textContent = label;
+
+            const number = document.createElement("strong");
+            number.textContent = Number(value.toFixed(4)).toString();
+
+            card.append(name, number);
+            results.append(card);
+          }
+
+          equation.textContent =
+            `Predicted Y = ${r.intercept.toFixed(4)} ${r.slope < 0 ? "-" : "+"} ${Math.abs(r.slope).toFixed(4)} × X`;
+
+          status.textContent = `${r.n} paired observations analyzed.`;
+
+          const module = await import("plotly.js-dist-min");
+          if (current !== revision) return;
+
+          const Plotly = module.default;
+          const bounds = x.reduce(
+            ([min, max], value) => [
+              Math.min(min, value),
+              Math.max(max, value)
+            ],
+            [Infinity, -Infinity]
+          );
+
+          chart.hidden = false;
+
+          await Plotly.react(chart, [
+            {
+              x,
+              y,
+              type: "scatter",
+              mode: "markers",
+              name: "Observations",
+              marker: {
+                color: "#a78bfa",
+                size: 9
+              }
+            },
+            {
+              x: bounds,
+              y: bounds.map(v => r.intercept + r.slope * v),
+              type: "scatter",
+              mode: "lines",
+              name: "Regression line",
+              line: {
+                color: "#c4b5fd",
+                width: 2
+              }
+            }
+          ], {
+            autosize: true,
+            height: 340,
+            paper_bgcolor: "#181622",
+            plot_bgcolor: "#181622",
+            font: { color: "#e5e7eb" },
+            margin: { l: 55, r: 20, t: 20, b: 70 },
+            xaxis: { title: { text: "Independent variable (X)" } },
+            yaxis: { title: { text: "Dependent variable (Y)" } },
+            legend: { orientation: "h", y: -0.25 }
+          }, {
+            responsive: true,
+            displaylogo: false
+          });
+
+        } catch (error) {
+          if (current !== revision) return;
+          status.textContent = error instanceof Error
+            ? error.message
+            : "Unable to analyze the data.";
+        }
+      }
+
+      container.querySelector("[data-run]")!
+        .addEventListener("click", calculate);
+
+      container.querySelector("[data-reset]")!
+        .addEventListener("click", () => {
+          xInput.value = xInput.defaultValue;
+          yInput.value = yInput.defaultValue;
+          calculate();
+        });
+
+      calculate();
+    });
+  }
+
+  initializeRegression();
+  document.addEventListener("astro:page-load", initializeRegression);
+</script>
+
+<style>
+  .regression-calculator {
+    border: 1px solid rgba(167,139,250,.25);
+    border-radius: 14px;
+    padding: 20px;
+    margin: 24px 0;
+    background: rgba(128,128,128,.04);
+  }
+
+  .reg-inputs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+    gap: 12px;
+  }
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: .85rem;
+  }
+
+  textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid rgba(167,139,250,.35);
+    border-radius: 8px;
+    background: rgba(167,139,250,.06);
+    color: inherit;
+  }
+
+  .reg-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  button {
+    padding: 10px 16px;
+    border: 1px solid #a78bfa;
+    border-radius: 8px;
+    cursor: pointer;
+    color: inherit;
+  }
+
+  button[data-run] {
+    background: #a78bfa;
+    color: #171321;
+    font-weight: 600;
+  }
+
+  .reg-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(135px,1fr));
+    gap: 10px;
+    margin: 16px 0;
+  }
+
+  .reg-results :global(.reg-metric) {
+    padding: 12px;
+    border: 1px solid rgba(167,139,250,.18);
+    border-radius: 8px;
+    background: rgba(167,139,250,.06);
+  }
+
+  .reg-results :global(span) {
+    display: block;
+    font-size: .75rem;
+    opacity: .8;
+  }
+
+  .reg-results :global(strong) {
+    display: block;
+    font-size: 1.3rem;
+    margin-top: 6px;
+  }
+
+  .reg-chart {
+    width: 100%;
+    min-width: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 16px 0;
+  }
+
+  small {
+    font-size: .75rem;
+    opacity: .75;
+  }
+</style>
