@@ -1,0 +1,191 @@
+<section class="stats-calculator">
+  <h3>Descriptive Statistics Calculator</h3>
+
+  <p>Enter numeric observations separated by commas or spaces.</p>
+
+  <label>
+    Numeric observations
+    <textarea rows="4">22, 24, 23, 27, 26, 29, 28, 32</textarea>
+  </label>
+
+  <div class="stats-actions">
+    <button type="button" data-calculate>Calculate statistics</button>
+    <button type="button" data-reset>Reset</button>
+  </div>
+
+  <p class="stats-status" role="status"></p>
+
+  <div class="stats-results" aria-live="polite"></div>
+
+  <small>
+    Uses sample variance (n − 1) and sample standard deviation.
+    Calculations are performed locally in your browser.
+  </small>
+</section>
+
+<script>
+  import { descriptiveStatistics } from "../../lib/statistics/descriptive";
+
+  function initializeCalculators() {
+    document.querySelectorAll<HTMLElement>(
+      ".stats-calculator:not([data-ready])"
+    ).forEach((container) => {
+      container.dataset.ready = "true";
+
+      const input = container.querySelector("textarea")!;
+      const results = container.querySelector(".stats-results")!;
+      const status = container.querySelector(".stats-status")!;
+
+      function calculate() {
+        results.replaceChildren();
+        status.textContent = "";
+
+        try {
+          const values = input.value
+            .trim()
+            .split(/[,\s]+/)
+            .filter(Boolean)
+            .map(Number);
+
+          const stats = descriptiveStatistics(values);
+
+          const metrics = [
+            ["Sample size", stats.n],
+            ["Sum", stats.sum],
+            ["Mean", stats.mean],
+            ["Median", stats.median],
+            ["Minimum", stats.min],
+            ["Maximum", stats.max],
+            ["Range", stats.range],
+            ["Sample variance", stats.variance],
+            ["Standard deviation", stats.standardDeviation],
+            ["Standard error", stats.standardError],
+          ] as const;
+
+          for (const [label, value] of metrics) {
+            const card = document.createElement("div");
+            card.className = "stat-metric";
+
+            const name = document.createElement("span");
+            name.textContent = label;
+
+            const number = document.createElement("strong");
+            number.textContent =
+              value === null
+                ? "N/A"
+                : Number.isFinite(value)
+                  ? Number(value.toFixed(4)).toString()
+                  : "Out of range";
+
+            card.append(name, number);
+            results.appendChild(card);
+          }
+
+          status.textContent = `${stats.n} observations analyzed.`;
+        } catch {
+          status.textContent = "Please enter a valid numeric dataset.";
+        }
+      }
+
+      container.querySelector("[data-calculate]")!
+        .addEventListener("click", calculate);
+
+      container.querySelector("[data-reset]")!
+        .addEventListener("click", () => {
+          input.value = "22, 24, 23, 27, 26, 29, 28, 32";
+          calculate();
+        });
+
+      calculate();
+    });
+  }
+
+  initializeCalculators();
+  document.addEventListener("astro:page-load", initializeCalculators);
+</script>
+
+<style>
+  .stats-calculator {
+    margin: 1.5rem 0;
+    padding: 1.25rem;
+    border: 1px solid rgb(185 160 239 / 0.25);
+    border-radius: 12px;
+    background: rgb(185 160 239 / 0.04);
+  }
+
+  label {
+    display: block;
+    font-size: 0.9rem;
+  }
+
+  textarea {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 12px;
+    border: 1px solid rgb(185 160 239 / 0.35);
+    border-radius: 8px;
+    background: rgb(185 160 239 / 0.06);
+    color: inherit;
+    font: inherit;
+    resize: vertical;
+  }
+
+  .stats-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  button {
+    padding: 10px 16px;
+    border: 1px solid #b9a0ef;
+    border-radius: 8px;
+    background: #b9a0ef;
+    color: #171322;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  button[data-reset] {
+    background: transparent;
+    color: inherit;
+  }
+
+  .stats-status {
+    font-size: 0.85rem;
+    margin: 12px 0;
+  }
+
+  .stats-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 10px;
+    margin: 16px 0;
+  }
+
+  .stats-results :global(.stat-metric) {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px;
+    border: 1px solid rgb(185 160 239 / 0.15);
+    border-radius: 8px;
+    background: rgb(185 160 239 / 0.06);
+  }
+
+  .stats-results :global(span) {
+    font-size: 0.8rem;
+    opacity: 0.8;
+  }
+
+  .stats-results :global(strong) {
+    font-size: 1.4rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  small {
+    font-size: 0.75rem;
+    opacity: 0.75;
+  }
+</style>
