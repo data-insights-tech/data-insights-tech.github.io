@@ -1,0 +1,296 @@
+<section class="hypothesis-calculator">
+  <h3>One-Sample T-Test Calculator</h3>
+  <p>Compare a sample mean with a hypothesized population mean.</p>
+
+  <label>
+    Sample observations
+    <textarea data-values rows="4">2, 4, 6, 8, 10</textarea>
+  </label>
+
+  <div class="hyp-inputs">
+    <label>
+      Hypothesized mean
+      <input data-mean type="number" step="any" value="3" />
+    </label>
+
+    <label>
+      Confidence level
+      <select data-confidence>
+        <option value="0.90">90%</option>
+        <option value="0.95" selected>95%</option>
+        <option value="0.99">99%</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="hyp-actions">
+    <button type="button" data-run>Run hypothesis test</button>
+    <button type="button" data-reset>Reset</button>
+  </div>
+
+  <p data-status role="status"></p>
+  <div class="hyp-results" aria-live="polite"></div>
+  <p data-interpretation></p>
+  <div class="hyp-chart"></div>
+
+  <small>
+    Two-sided one-sample t-test. Assumes independent
+    observations and an approximately normal sampling
+    distribution of the mean. Small samples require
+    particular attention to normality and outliers.
+    Calculations are performed locally in your browser.
+  </small>
+</section>
+
+<script>
+  import { oneSampleTTest } from "../../lib/statistics/inference";
+
+  function initializeHypothesis() {
+    document.querySelectorAll<HTMLElement>(
+      ".hypothesis-calculator:not([data-ready])"
+    ).forEach(container => {
+      container.dataset.ready = "true";
+
+      const input = container.querySelector<HTMLTextAreaElement>("[data-values]")!;
+      const mean = container.querySelector<HTMLInputElement>("[data-mean]")!;
+      const confidence = container.querySelector<HTMLSelectElement>("[data-confidence]")!;
+      const status = container.querySelector<HTMLElement>("[data-status]")!;
+      const results = container.querySelector<HTMLElement>(".hyp-results")!;
+      const interpretation = container.querySelector<HTMLElement>("[data-interpretation]")!;
+      const chart = container.querySelector<HTMLElement>(".hyp-chart")!;
+
+      async function calculate() {
+        results.replaceChildren();
+        interpretation.textContent = "";
+        chart.replaceChildren();
+
+        try {
+          if (!input.value.trim() || !mean.value.trim()) {
+            throw new Error("Enter observations and a hypothesized mean.");
+          }
+
+          const values = input.value.trim()
+            .split(/[\s,]+/).map(Number);
+
+          const r = oneSampleTTest(
+            values,
+            Number(mean.value),
+            Number(confidence.value)
+          );
+
+          const metrics: [string, number][] = [
+            ["Sample size", r.n],
+            ["Sample mean", r.mean],
+            ["Hypothesized mean", r.hypothesizedMean],
+            ["Standard deviation", r.standardDeviation],
+            ["Standard error", r.standardError],
+            ["Degrees of freedom", r.degreesOfFreedom],
+            ["t-statistic", r.tStatistic],
+            ["p-value", r.pValue],
+            ["Cohen's d", r.effectSize],
+            ["CI lower bound", r.lowerBound],
+            ["CI upper bound", r.upperBound],
+            ["Margin of error", r.marginOfError]
+          ];
+
+          if (!metrics.every(([, value]) => Number.isFinite(value))) {
+            throw new Error("Calculation exceeded numerical limits.");
+          }
+
+          for (const [label, value] of metrics) {
+            const card = document.createElement("div");
+            card.className = "hyp-metric";
+
+            const name = document.createElement("span");
+            name.textContent = label;
+
+            const number = document.createElement("strong");
+            number.textContent =
+              label === "p-value" && value < 0.0001
+                ? "< 0.0001"
+                : Number(value.toFixed(4)).toString();
+
+            card.append(name, number);
+            results.append(card);
+          }
+
+          status.textContent =
+            `${r.n} observations analyzed.`;
+
+          const alpha = (1 - r.confidenceLevel).toFixed(2);
+
+          interpretation.textContent = r.significant
+            ? `Reject the null hypothesis at alpha = ${alpha}. The sample provides evidence that the population mean differs from the hypothesized mean.`
+            : `Fail to reject the null hypothesis at alpha = ${alpha}. There is insufficient evidence that the population mean differs from the hypothesized mean.`;
+
+          const Plotly = (await import("plotly.js-dist-min")).default;
+
+          await Plotly.react(chart, [
+            {
+              x: [r.mean],
+              y: ["Sample mean"],
+              type: "scatter",
+              mode: "markers",
+              name: "Sample mean",
+              marker: { color: "#a78bfa", size: 12 },
+              error_x: {
+                type: "data",
+                array: [r.marginOfError],
+                visible: true,
+                color: "#a78bfa",
+                thickness: 3,
+                width: 8
+              }
+            },
+            {
+              x: [r.hypothesizedMean],
+              y: ["Sample mean"],
+              type: "scatter",
+              mode: "markers",
+              name: "Hypothesized mean",
+              marker: {
+                color: "#f59e0b",
+                size: 12,
+                symbol: "diamond"
+              }
+            }
+          ], {
+            title: {
+              text: `${r.confidenceLevel * 100}% Confidence Interval`
+            },
+            height: 260,
+            paper_bgcolor: "#191723",
+            plot_bgcolor: "#191723",
+            font: { color: "#e5e7eb" },
+            margin: { l: 105, r: 25, t: 55, b: 60 },
+            xaxis: { gridcolor: "#ffffff15" },
+            legend: { orientation: "h", y: -0.3 }
+          }, {
+            responsive: true,
+            displaylogo: false
+          });
+
+        } catch (error) {
+          status.textContent =
+            error instanceof Error
+              ? error.message
+              : "Unable to calculate results.";
+        }
+      }
+
+      container.querySelector("[data-run]")!
+        .addEventListener("click", calculate);
+
+      container.querySelector("[data-reset]")!
+        .addEventListener("click", () => {
+          input.value = "2, 4, 6, 8, 10";
+          mean.value = "3";
+          confidence.value = "0.95";
+          calculate();
+        });
+
+      calculate();
+    });
+  }
+
+  initializeHypothesis();
+  document.addEventListener("astro:page-load", initializeHypothesis);
+</script>
+
+<style>
+  .hypothesis-calculator {
+    padding: 1.25rem;
+    border: 1px solid #a78bfa40;
+    border-radius: 12px;
+    background: #a78bfa05;
+    margin: 1.5rem 0;
+  }
+
+  label {
+    display: block;
+    font-size: 0.85rem;
+  }
+
+  textarea, input, select {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    border: 1px solid #a78bfa50;
+    border-radius: 8px;
+    background: #a78bfa0c;
+    color: inherit;
+    box-sizing: border-box;
+  }
+
+  option {
+    background: #191723;
+    color: #fff;
+  }
+
+  .hyp-inputs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .hyp-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  button {
+    padding: 10px 16px;
+    border: 1px solid #a78bfa;
+    border-radius: 8px;
+    cursor: pointer;
+    background: transparent;
+    color: inherit;
+  }
+
+  button[data-run] {
+    background: #a78bfa;
+    color: #111;
+    font-weight: 600;
+  }
+
+  .hyp-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 8px;
+    margin: 16px 0;
+  }
+
+  .hyp-results :global(.hyp-metric) {
+    padding: 12px;
+    border: 1px solid #a78bfa25;
+    border-radius: 8px;
+    background: #a78bfa0c;
+  }
+
+  .hyp-results :global(span) {
+    display: block;
+    font-size: 0.75rem;
+    opacity: 0.8;
+  }
+
+  .hyp-results :global(strong) {
+    display: block;
+    font-size: 1.3rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hyp-chart {
+    margin: 16px 0;
+    overflow: hidden;
+    border-radius: 8px;
+  }
+
+  small {
+    font-size: 0.75rem;
+    opacity: 0.75;
+  }
+</style>
