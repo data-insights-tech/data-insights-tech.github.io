@@ -12,6 +12,8 @@ import svelte from "@astrojs/svelte";
 import { unified } from "@astrojs/markdown-remark";
 
 import mdx from "@astrojs/mdx";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
 
 const envSiteUrl = process.env.SITE_URL ?? "https://data-insights.tech/";
 const site = envSiteUrl.endsWith("/") ? envSiteUrl : `${envSiteUrl}/`;
@@ -71,7 +73,8 @@ export default defineConfig({
   }), solidJs(), UnoCSS({ injectReset: true }), icon(), svelte(), mdx()],
   markdown: {
     processor: unified({
-      remarkPlugins: [remarkReadingTime],
+      remarkPlugins: [remarkReadingTime, remarkMath],
+      rehypePlugins: [rehypeKatex],
     }),
   },
   prefetch: {

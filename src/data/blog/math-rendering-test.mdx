@@ -1,0 +1,101 @@
+---
+title: "Mathematical Rendering Test"
+description: "Temporary technical validation of statistical equation rendering."
+pubDate: 2026-12-01
+---
+
+## Statistical Methods
+
+This is a temporary development test, not published research.
+
+### Body Mass Index
+
+$$
+BMI = \frac{weight_{kg}}{height_m^2}
+$$
+
+### Linear Regression
+
+$$
+Y_i = \beta_0 + \beta_1 X_i + \epsilon_i
+$$
+
+### Pearson Correlation
+
+$$
+r = \frac{\sum (x_i-\bar{x})(y_i-\bar{y})}
+{\sqrt{\sum(x_i-\bar{x})^2\sum(y_i-\bar{y})^2}}
+$$
+
+Inline mathematical notation: $p < 0.05$.
+
+
+import ResearchChart from "../../components/visualizations/ResearchChart.astro";
+
+## Interactive Statistical Visualization
+
+The following chart uses illustrative data for development testing only.
+
+<ResearchChart
+  title="Screen Time and BMI"
+  data={[
+    {
+      x: [1, 2, 3, 4, 5, 6, 7, 8],
+      y: [22, 24, 23, 27, 26, 29, 28, 32],
+      type: "scatter",
+      mode: "markers",
+      name: "Illustrative observations",
+      marker: {
+        color: "#b9a0ef",
+        size: 12
+      }
+    }
+  ]}
+  layout={{
+    height: 380,
+    xaxis: { title: { text: "Daily screen time (hours)" } },
+    yaxis: { title: { text: "BMI" } }
+  }}
+/>
+
+
+import ResearchMap from "../../components/visualizations/ResearchMap.astro";
+
+## Interactive Geographic Visualization
+
+Demonstration locations for geographic public health research.
+
+<ResearchMap
+  title="Georgia Public Health Geography"
+  center={[32.8, -83.5]}
+  zoom={7}
+  markers={[
+    { lat: 33.749, lng: -84.388, label: "Atlanta" },
+    { lat: 32.0809, lng: -81.0912, label: "Savannah" },
+    { lat: 32.8407, lng: -83.6324, label: "Macon" }
+  ]}
+/>
+
+
+import ResearchTable from "../../components/data/ResearchTable.astro";
+
+## Research Dataset
+
+Illustrative data for development testing only.
+
+<ResearchTable
+  title="Screen Time and BMI Dataset"
+  source="/data/datasets/screen-time-test.csv"
+  maxRows={20}
+/>
+
+
+## Excel Workbook Test
+
+Illustrative workbook for development testing only.
+
+<ResearchTable
+  title="Screen Time and BMI — Excel Workbook"
+  source="/data/datasets/screen-time-test.xlsx"
+  maxRows={20}
+/>
