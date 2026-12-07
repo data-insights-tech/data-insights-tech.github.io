@@ -1,0 +1,39 @@
+---
+import ProfessionalLayout from "../layouts/ProfessionalLayout.astro";
+
+const profiles = [
+  ["LinkedIn", "Professional networking", "https://www.linkedin.com/in/dana-h-011b0b30b/"],
+  ["ORCID", "Researcher identifier", "https://orcid.org/0009-0005-5626-0201"],
+  ["GitHub", "Code and reproducible projects", "https://github.com/data-insights-tech"],
+  ["Tableau Public", "Data visualization portfolio", "https://public.tableau.com/app/profile/data.insights.tech"],
+  ["Kaggle", "Data science and analytical projects", "https://www.kaggle.com/datainsightstech"],
+  ["Open Science Framework", "Research and open science", "https://osf.io/dyzxw/"]
+];
+---
+
+<ProfessionalLayout
+  title="Connect"
+  eyebrow="Professional Networking"
+  description="Connect regarding public health research, data analytics, program evaluation, professional opportunities, and collaboration."
+>
+  <div class="professional-grid">
+    <article class="professional-card full">
+      <h2>Professional Inquiries</h2>
+      <p>
+        For professional opportunities, research collaboration,
+        or questions about portfolio projects, please reach out.
+      </p>
+      <a class="link" href="mailto:dana@data-insights.tech">
+        dana@data-insights.tech
+      </a>
+    </article>
+
+    {profiles.map(([name, description, url]) => (
+      <article class="professional-card">
+        <h2>{name}</h2>
+        <p>{description}</p>
+        <a class="link" href={url}>View profile</a>
+      </article>
+    ))}
+  </div>
+</ProfessionalLayout>

@@ -1,0 +1,12 @@
+{
+  "data_status": "Illustrative demonstration data",
+  "method": "Descriptive statistics",
+  "software": "Python",
+  "sample_size": 5,
+  "mean": 6,
+  "median": 6,
+  "sample_variance": 10,
+  "sample_standard_deviation": 3.1622776601683795,
+  "minimum": 2,
+  "maximum": 10
+}

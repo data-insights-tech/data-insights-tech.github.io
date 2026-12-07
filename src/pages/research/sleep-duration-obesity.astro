@@ -1,0 +1,311 @@
+---
+import ProfessionalLayout from "../../layouts/ProfessionalLayout.astro";
+import ResearchChart from "../../components/visualizations/ResearchChart.astro";
+import ResearchResources from "../../components/research/ResearchResources.astro";
+---
+
+<ProfessionalLayout
+  title="Insufficient Sleep Duration as a Risk Factor for Obesity Among Adults in Bartow County, Georgia"
+  eyebrow="Featured Research · 2026"
+  description="A quantitative public health research proposal examining sleep duration, body mass index, and obesity among adults in Bartow County."
+>
+  <div class="professional-grid">
+
+    <article class="professional-card full">
+      <span class="tag">Academic research proposal</span>
+      <span class="tag">Biostatistics</span>
+      <span class="tag">Population health</span>
+      <h2>Dana Hunter</h2>
+      <p>Western Governors University · 2026</p>
+      <p>
+        This portfolio adaptation presents an academic
+        research proposal, not a completed participant
+        study or peer-reviewed publication.
+      </p>
+      <a href="https://orcid.org/0009-0005-5626-0201">
+        ORCID: 0009-0005-5626-0201
+      </a>
+    </article>
+
+    <article class="professional-card full">
+      <h2>Abstract</h2>
+      <p>
+        Insufficient sleep is a potentially modifiable
+        behavioral factor associated with obesity.
+        This proposal examines whether adults residing
+        in Bartow County who average fewer than seven
+        hours of sleep per night have higher body mass
+        index and greater odds of obesity than adults
+        averaging seven to nine hours.
+      </p>
+      <p>
+        The proposed quantitative cross-sectional study
+        combines stratified random sampling, objective
+        sleep monitoring, standardized anthropometric
+        measurements, and multivariable regression.
+        A preliminary target of 400 completed assessments
+        will be refined through statistical power analysis.
+      </p>
+    </article>
+
+    <article class="professional-card">
+      <h2>Research Question</h2>
+      <p>
+        Among adults residing in Bartow County, Georgia,
+        is averaging fewer than seven hours of sleep
+        per night associated with higher BMI and greater
+        odds of obesity compared with averaging seven
+        to nine hours per night?
+      </p>
+    </article>
+
+    <article class="professional-card">
+      <h2>Directional Hypothesis</h2>
+      <p>
+        Adults averaging fewer than seven hours of sleep
+        per night will have higher BMI and greater odds
+        of obesity than adults averaging seven to nine hours.
+      </p>
+    </article>
+
+    <article class="professional-card full">
+      <h2>Literature Review</h2>
+
+      <h3>Andersen et al. (2023)</h3>
+      <p>
+        Cross-sectional analysis of 1,309 adults in
+        the Danish ADDITION-PRO cohort. Longer sleep
+        duration was associated with lower BMI in men
+        and women. Objective sleep monitoring strengthened
+        exposure measurement, although selection bias
+        and cross-sectional design limited interpretation.
+      </p>
+
+      <ResearchChart
+        title="BMI Difference per Additional Hour of Sleep"
+        data={[
+          {
+            type: "scatter",
+            mode: "markers",
+            x: [-0.7, -1.2],
+            y: ["Men", "Women"],
+            error_x: {
+              type: "data",
+              symmetric: false,
+              array: [0.4, 0.6],
+              arrayminus: [0.5, 0.6],
+              visible: true
+            },
+            marker: {size: 12, color: "#a78bfa"}
+          }
+        ]}
+        layout={{
+          xaxis: {
+            title: "Adjusted BMI difference (kg/m²)",
+            zeroline: true
+          },
+          yaxis: {automargin: true},
+          height: 300
+        }}
+      />
+
+      <p>
+        Source: Andersen et al. (2023).
+        Estimates and 95% confidence intervals are
+        extracted from the reviewed literature.
+      </p>
+
+      <h3>Takahashi et al. (2025)</h3>
+      <p>
+        A multicenter observational study of adults
+        in Japan included 62,056 participants in
+        cross-sectional analysis and 40,738 in
+        longitudinal analysis. Short sleep was
+        associated with greater obesity incidence.
+        Self-reported sleep and differences in BMI
+        classification limit direct comparison with
+        the proposed Georgia study.
+      </p>
+
+      <ResearchChart
+        title="Obesity Hazard Associated with Short Sleep"
+        data={[
+          {
+            type: "scatter",
+            mode: "markers",
+            x: [1.53, 1.63],
+            y: ["Men", "Women"],
+            error_x: {
+              type: "data",
+              symmetric: false,
+              array: [0.38, 0.52],
+              arrayminus: [0.30, 0.40],
+              visible: true
+            },
+            marker: {size: 12, color: "#a78bfa"}
+          }
+        ]}
+        layout={{
+          xaxis: {
+            title: "Adjusted hazard ratio",
+            range: [0.8, 2.4]
+          },
+          yaxis: {automargin: true},
+          shapes: [{
+            type: "line",
+            x0: 1,
+            x1: 1,
+            y0: 0,
+            y1: 1,
+            yref: "paper",
+            line: {dash: "dash", color: "#888888"}
+          }],
+          height: 300
+        }}
+      />
+
+      <p>
+        Source: Takahashi et al. (2025).
+        Comparison: fewer than five hours versus
+        six to seven hours of sleep.
+      </p>
+
+      <h3>Zuraikat et al. (2026)</h3>
+      <p>
+        A pooled analysis of randomized crossover trials
+        involving 95 adults examined six weeks of mild
+        sleep restriction. Restricted sleep increased
+        body weight by 0.45 kg (95% CI: 0.33–0.57)
+        and waist circumference by 0.52 cm
+        (95% CI: 0.25–0.79).
+        The findings support a short-term effect on
+        body weight but do not establish an increase
+        in relative adiposity.
+      </p>
+    </article>
+
+    <article class="professional-card">
+      <h2>Proposed Study Design</h2>
+      <ul>
+        <li>Quantitative cross-sectional design</li>
+        <li>Adults aged 18 years or older</li>
+        <li>Bartow County, Georgia</li>
+        <li>Stratified address-based random sampling</li>
+        <li>Preliminary target of 400 assessments</li>
+        <li>Final sample determined by power analysis</li>
+      </ul>
+    </article>
+
+    <article class="professional-card">
+      <h2>Measurement Instruments</h2>
+      <ul>
+        <li>Wrist actigraphy</li>
+        <li>Daily sleep diaries</li>
+        <li>Calibrated digital scales</li>
+        <li>Stadiometers</li>
+        <li>Waist circumference measurements</li>
+        <li>Structured health questionnaires</li>
+      </ul>
+    </article>
+
+    <article class="professional-card full">
+      <h2>Statistical Analysis Plan</h2>
+
+      <h3>Exposure Classification</h3>
+      <ul>
+        <li>Short sleep: fewer than seven hours</li>
+        <li>Reference sleep: seven to nine hours</li>
+        <li>Extended sleep: more than nine hours</li>
+      </ul>
+
+      <h3>Outcome Measures</h3>
+      <p>
+        BMI is calculated as weight in kilograms divided
+        by squared height in meters. Obesity is defined
+        operationally as BMI of at least 30 kg/m².
+      </p>
+
+      <h3>Analytical Methods</h3>
+      <ul>
+        <li>Means, standard deviations and frequencies</li>
+        <li>Obesity prevalence by sleep category</li>
+        <li>Multivariable linear regression for BMI</li>
+        <li>Logistic regression for obesity prevalence odds</li>
+        <li>95% confidence intervals</li>
+        <li>Two-sided significance level of 0.05</li>
+        <li>Missing-data and sensitivity analyses</li>
+      </ul>
+
+      <p>
+        Potential confounders include age, sex,
+        physical activity, work schedule, and other
+        relevant measured characteristics.
+      </p>
+    </article>
+
+    <article class="professional-card">
+      <h2>Research Ethics</h2>
+      <p>
+        The proposed study requires ethics approval,
+        informed consent, secure data storage,
+        coded participant records, and restricted
+        access to research information.
+        No sleep restriction will be imposed.
+      </p>
+    </article>
+
+    <article class="professional-card">
+      <h2>Limitations</h2>
+      <p>
+        A cross-sectional design cannot establish
+        temporal order or causality. Nonresponse,
+        residual confounding, and measurement
+        limitations must be considered when
+        interpreting future findings.
+      </p>
+    </article>
+
+    <article class="professional-card full">
+      <h2>Public Health Implications</h2>
+      <p>
+        The proposed study could inform local
+        health education and help identify
+        opportunities to integrate sleep health
+        into community obesity prevention services.
+        No original participant results are
+        reported at this stage.
+      </p>
+    </article>
+
+    <article class="professional-card full">
+      <ResearchResources
+        title="References and Source Publications"
+        citation="Hunter, D. (2026). Insufficient sleep duration as a risk factor for obesity among adults in Bartow County, Georgia [Unpublished academic research proposal]. Western Governors University."
+        resources={[
+          {
+            title: "Andersen et al. (2023)",
+            description: "Obesity Science & Practice, 9(3), 226–234.",
+            url: "https://doi.org/10.1002/osp4.640",
+            format: "DOI"
+          },
+          {
+            title: "Takahashi et al. (2025)",
+            description: "PLOS ONE, 20(3), e0319085.",
+            url: "https://doi.org/10.1371/journal.pone.0319085",
+            format: "DOI"
+          },
+          {
+            title: "Zuraikat et al. (2026)",
+            description: "Annals of Internal Medicine, 179(8), 1085–1093.",
+            url: "https://doi.org/10.7326/ANNALS-25-01660",
+            format: "DOI"
+          }
+        ]}
+      />
+      <a class="link" href="/research/">
+        Back to research
+      </a>
+    </article>
+
+  </div>
+</ProfessionalLayout>

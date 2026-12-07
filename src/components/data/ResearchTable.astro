@@ -1,0 +1,162 @@
+---
+interface Props {
+  title: string;
+  source: string;
+  maxRows?: number;
+}
+
+const { title, source, maxRows = 100 } = Astro.props;
+---
+
+<section
+  class="research-table"
+  data-source={source}
+  data-max-rows={maxRows}
+>
+  <header class="table-header">
+    <strong>{title}</strong>
+    <a href={source} download>Download dataset ↓</a>
+  </header>
+
+  <p class="table-status" aria-live="polite">
+    Loading dataset...
+  </p>
+
+  <div class="table-scroll">
+    <table aria-label={title}></table>
+  </div>
+</section>
+
+<script>
+  async function renderTables() {
+    const tables = document.querySelectorAll<HTMLElement>(
+      ".research-table:not([data-rendered])"
+    );
+
+    if (!tables.length) return;
+
+    const XLSX = await import("xlsx");
+
+    for (const container of tables) {
+      if (container.dataset.rendered) continue;
+      container.dataset.rendered = "true";
+
+      const status = container.querySelector(".table-status")!;
+      const table = container.querySelector("table")!;
+
+      try {
+        const response = await fetch(container.dataset.source!);
+
+        if (!response.ok) {
+          throw new Error("Dataset unavailable");
+        }
+
+        const workbook = XLSX.read(
+          await response.arrayBuffer(),
+          { type: "array" }
+        );
+
+        const sheet = workbook.Sheets[workbook.SheetNames[0]];
+
+        const rows = XLSX.utils.sheet_to_json<unknown[]>(sheet, {
+          header: 1,
+          defval: "",
+          raw: false,
+        });
+
+        const limit = Number(container.dataset.maxRows || 100);
+
+        table.replaceChildren();
+
+        const head = table.createTHead();
+        const body = table.createTBody();
+
+        const header = head.insertRow();
+
+        for (const value of rows[0] || []) {
+          const cell = document.createElement("th");
+          cell.scope = "col";
+          cell.textContent = String(value ?? "");
+          header.appendChild(cell);
+        }
+
+        for (const row of rows.slice(1, limit + 1)) {
+          const tr = body.insertRow();
+
+          for (const value of row) {
+            tr.insertCell().textContent = String(value ?? "");
+          }
+        }
+
+        status.textContent =
+          `Showing ${Math.min(limit, Math.max(0, rows.length - 1))} of ${Math.max(0, rows.length - 1)} records`;
+
+      } catch (error) {
+        status.textContent = "Unable to load dataset.";
+        console.error(error);
+      }
+    }
+  }
+
+  renderTables();
+  document.addEventListener("astro:page-load", renderTables);
+</script>
+
+<style>
+  .research-table {
+    margin: 1.5rem 0;
+    padding: 1rem;
+    border: 1px solid rgb(185 160 239 / 0.25);
+    border-radius: 12px;
+    background: rgb(185 160 239 / 0.04);
+  }
+
+  .table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .table-header a {
+    color: #b9a0ef;
+    font-size: 0.85rem;
+  }
+
+  .table-status {
+    font-size: 0.8rem;
+    opacity: 0.75;
+    margin: 12px 0;
+  }
+
+  .table-scroll {
+    overflow: auto;
+    max-height: 420px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  table :global(th),
+  table :global(td) {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid rgb(185 160 239 / 0.15);
+    white-space: nowrap;
+  }
+
+  table :global(th) {
+    position: sticky;
+    top: 0;
+    background: #252236;
+    color: #dedbeb;
+  }
+
+  table :global(tr:hover) {
+    background: rgb(185 160 239 / 0.08);
+  }
+</style>

@@ -1,0 +1,240 @@
+---
+import BasicLayout from "./BasicLayout.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  eyebrow?: string;
+}
+
+const {
+  title,
+  description,
+  eyebrow = "Data Insights"
+} = Astro.props;
+
+const links = [
+  ["Home", "/"],
+  ["About", "/about/"],
+  ["Research", "/research/"],
+  ["Projects", "/projects/"],
+  ["Resources", "/resources/"],
+  ["Contact", "/contact/"]
+];
+
+const current = Astro.url.pathname.replace(/\/+$/, "") || "/";
+---
+
+<BasicLayout
+  title={`${title} | Dana Hunter`}
+  description={description}
+>
+  <div class="professional-shell">
+    <header class="professional-nav">
+      <a class="brand" href="/">
+        <strong>DATA INSIGHTS</strong>
+        <span>Public Health & Data Analytics</span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        {links.map(([label, href]) => (
+          <a
+            href={href}
+            aria-current={
+              current === (href.replace(/\/+$/, "") || "/")
+                ? "page"
+                : undefined
+            }
+          >{label}</a>
+        ))}
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <span class="eyebrow">{eyebrow}</span>
+        <h1>{title}</h1>
+        <p>{description}</p>
+      </section>
+
+      <slot />
+    </main>
+
+    <footer style="text-align: center;">
+      <p>© {new Date().getFullYear()} Dana Hunter · Data Insights</p>
+    </footer>
+  </div>
+</BasicLayout>
+
+<style is:global>
+  .professional-shell {
+    width: min(1180px, 94%);
+    margin: 24px auto;
+    color: inherit;
+  }
+
+  .professional-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 18px 22px;
+    border: 1px solid #a78bfa40;
+    border-radius: 16px;
+    background: #a78bfa08;
+  }
+
+  .professional-nav .brand {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .professional-nav .brand strong {
+    letter-spacing: .12em;
+  }
+
+  .professional-nav .brand span {
+    font-size: .75rem;
+    opacity: .75;
+  }
+
+  .professional-nav nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .professional-nav nav a {
+    padding: 8px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: inherit;
+    font-size: .9rem;
+  }
+
+  .professional-nav nav a:hover,
+  .professional-nav nav a[aria-current="page"] {
+    background: #a78bfa25;
+  }
+
+  .professional-shell .page-hero {
+    padding: clamp(28px, 6vw, 65px);
+    margin: 24px 0;
+    border: 1px solid #a78bfa40;
+    border-radius: 20px;
+    background: linear-gradient(
+      125deg, #a78bfa18, #6366f108, transparent
+    );
+  }
+
+  .professional-shell .eyebrow {
+    font-size: .75rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  .professional-shell h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.15;
+    margin: 14px 0;
+    font-weight: 700;
+  }
+
+  .professional-shell h2 {
+    font-size: 1.45rem;
+    font-weight: 700;
+    margin: 0 0 14px;
+  }
+
+  .professional-shell h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 10px 0;
+  }
+
+  .professional-shell p {
+    line-height: 1.7;
+    margin: 8px 0;
+  }
+
+  .professional-shell .page-hero p {
+    max-width: 750px;
+    opacity: .85;
+  }
+
+  .professional-grid {
+    display: grid;
+    grid-template-columns:
+      repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+    gap: 18px;
+    margin: 20px 0;
+  }
+
+  .professional-card {
+    border: 1px solid #a78bfa35;
+    background: #a78bfa08;
+    border-radius: 16px;
+    padding: 24px;
+    overflow-wrap: anywhere;
+  }
+
+  .professional-card.full {
+    grid-column: 1 / -1;
+  }
+
+  .professional-card .tag {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid #a78bfa40;
+    font-size: .75rem;
+    margin: 4px 4px 4px 0;
+  }
+
+  .professional-card .link {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 9px 15px;
+    border: 1px solid #a78bfa80;
+    border-radius: 8px;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .professional-card .link:hover {
+    background: #a78bfa25;
+  }
+
+  .professional-card ul {
+    padding-left: 20px;
+    list-style: disc;
+    line-height: 1.8;
+  }
+
+  .professional-shell footer {
+    margin: 35px 0;
+    padding: 20px 0;
+    border-top: 1px solid #a78bfa30;
+    font-size: .8rem;
+    opacity: .75;
+  }
+
+  @media (max-width: 650px) {
+    .professional-nav {
+      padding: 15px;
+    }
+
+    .professional-nav nav a {
+      padding: 7px 9px;
+      font-size: .8rem;
+    }
+
+    .professional-card {
+      padding: 18px;
+    }
+  }
+</style>

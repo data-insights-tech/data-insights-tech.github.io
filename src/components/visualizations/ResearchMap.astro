@@ -1,0 +1,146 @@
+---
+import "leaflet/dist/leaflet.css";
+
+interface Props {
+  title: string;
+  center?: [number, number];
+  zoom?: number;
+  markers?: {
+    lat: number;
+    lng: number;
+    label: string;
+    value?: string;
+  }[];
+}
+
+const {
+  title,
+  center = [32.8, -83.5],
+  zoom = 7,
+  markers = [],
+} = Astro.props;
+---
+
+<div
+  class="research-map"
+  role="region"
+  aria-label={title}
+  data-center={JSON.stringify(center)}
+  data-zoom={zoom}
+  data-markers={JSON.stringify(markers)}
+></div>
+
+<script>
+  async function renderMaps() {
+    const maps = document.querySelectorAll<HTMLElement>(
+      ".research-map:not([data-rendered])"
+    );
+
+    if (!maps.length) return;
+
+    const L = await import("leaflet");
+
+    for (const element of maps) {
+      if (element.dataset.rendered) continue;
+      element.dataset.rendered = "true";
+
+      const map = L.map(element, {
+        scrollWheelZoom: false,
+        zoomSnap: 0.25,
+        zoomDelta: 0.5,
+      }).setView(
+        JSON.parse(element.dataset.center || "[32.8,-83.5]"),
+        Number(element.dataset.zoom || 7)
+      );
+
+      map.getContainer().style.background = "#151522";
+
+      try {
+        const response = await fetch(
+          "/data/geography/georgia-counties.geojson"
+        );
+
+        if (!response.ok) {
+          throw new Error("Geographic data unavailable");
+        }
+
+        const geography = await response.json();
+
+        const boundaries = L.geoJSON(geography, {
+          style: {
+            color: "#a78bda",
+            weight: 1,
+            fillColor: "#65518c",
+            fillOpacity: 0.25,
+          },
+          onEachFeature: (feature, layer) => {
+            const name = feature.properties?.NAME;
+            if (name) {
+              const label = document.createElement("span");
+              label.textContent = name + " County";
+              layer.bindTooltip(label);
+            }
+          },
+        }).addTo(map);
+
+        map.fitBounds(boundaries.getBounds(), {
+          padding: [25, 25],
+        });
+
+        map.attributionControl.addAttribution(
+          "County boundaries: Plotly datasets"
+        );
+      } catch (error) {
+        console.error("Map loading failed:", error);
+      }
+
+      const markers = JSON.parse(
+        element.dataset.markers || "[]"
+      );
+
+      for (const marker of markers) {
+        const popup = document.createElement("div");
+        popup.textContent = marker.value
+          ? `${marker.label}: ${marker.value}`
+          : marker.label;
+
+        L.circleMarker([marker.lat, marker.lng], {
+          radius: 9,
+          color: "#b9a0ef",
+          fillColor: "#9675df",
+          fillOpacity: 0.85,
+          weight: 2,
+        })
+          .addTo(map)
+          .bindPopup(popup);
+      }
+
+      const observer = new ResizeObserver(() => {
+        map.invalidateSize();
+      });
+
+      observer.observe(element);
+
+      document.addEventListener("astro:before-swap", () => {
+        observer.disconnect();
+        map.remove();
+        delete element.dataset.rendered;
+      }, { once: true });
+    }
+  }
+
+  renderMaps();
+  document.addEventListener("astro:page-load", renderMaps);
+</script>
+
+<style>
+  .research-map {
+    width: 100%;
+    height: clamp(320px, 60vw, 480px);
+    min-width: 0;
+    border-radius: 12px;
+    border: 1px solid rgb(185 160 239 / 0.25);
+    overflow: hidden;
+    isolation: isolate;
+  }
+</style>

@@ -1,0 +1,152 @@
+---
+interface Resource {
+  title: string;
+  description?: string;
+  url: string;
+  format?: string;
+}
+
+interface Props {
+  title?: string;
+  resources: Resource[];
+  citation?: string;
+}
+
+const {
+  title = "Research Materials",
+  resources,
+  citation
+} = Astro.props;
+---
+
+<section class="research-resources">
+  <h3>{title}</h3>
+
+  <div class="resource-grid">
+    {resources.map(resource => (
+      <a class="resource-card" href={resource.url}>
+        <div class="resource-heading">
+          <strong>{resource.title}</strong>
+          {resource.format && (
+            <span class="format">{resource.format}</span>
+          )}
+        </div>
+        {resource.description && (
+          <p>{resource.description}</p>
+        )}
+        <span class="resource-link">Open resource →</span>
+      </a>
+    ))}
+  </div>
+
+  {citation && (
+    <div class="citation">
+      <h4>Suggested citation</h4>
+      <p>{citation}</p>
+      <button type="button" data-copy-citation={citation}>
+        Copy citation
+      </button>
+      <span data-copy-status role="status"></span>
+    </div>
+  )}
+</section>
+
+<script>
+  function initializeCitations() {
+    document.querySelectorAll<HTMLButtonElement>(
+      "[data-copy-citation]:not([data-ready])"
+    ).forEach(button => {
+      button.dataset.ready = "true";
+
+      button.addEventListener("click", async () => {
+        const status = button.parentElement
+          ?.querySelector("[data-copy-status]");
+
+        try {
+          await navigator.clipboard.writeText(
+            button.dataset.copyCitation || ""
+          );
+          if (status) status.textContent = " Citation copied.";
+        } catch {
+          if (status) status.textContent = " Clipboard unavailable.";
+        }
+      });
+    });
+  }
+
+  initializeCitations();
+  document.addEventListener(
+    "astro:page-load", initializeCitations
+  );
+</script>
+
+<style>
+  .research-resources {
+    margin: 1.5rem 0;
+    padding: 1.25rem;
+    border: 1px solid #a78bfa40;
+    border-radius: 12px;
+    background: #a78bfa05;
+  }
+
+  .resource-grid {
+    display: grid;
+    grid-template-columns:
+      repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+    gap: 12px;
+  }
+
+  .resource-card {
+    display: block;
+    padding: 16px;
+    border: 1px solid #a78bfa35;
+    border-radius: 10px;
+    background: #a78bfa0c;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .resource-card:hover {
+    border-color: #a78bfa;
+  }
+
+  .resource-heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .format {
+    font-size: .7rem;
+    border: 1px solid #a78bfa50;
+    border-radius: 6px;
+    padding: 2px 6px;
+  }
+
+  .resource-card p {
+    font-size: .85rem;
+    opacity: .8;
+  }
+
+  .resource-link {
+    font-size: .8rem;
+    text-decoration: underline;
+  }
+
+  .citation {
+    margin-top: 20px;
+    padding: 14px;
+    border-left: 3px solid #a78bfa;
+    background: #a78bfa0c;
+  }
+
+  button {
+    padding: 8px 14px;
+    border: 1px solid #a78bfa;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+</style>

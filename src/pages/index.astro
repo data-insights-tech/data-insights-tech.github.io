@@ -1,0 +1,14 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Dashboard from "../components/portfolio/Dashboard.astro";
+import { SITE } from "../site-config";
+
+export const prerender = true;
+---
+
+<Layout
+  title={`${SITE.author.fullName} | Public Health & Data Analytics`}
+  description="Professional portfolio featuring public health research, data analytics, program evaluation, and evidence-based solutions."
+>
+  <Dashboard />
+</Layout>

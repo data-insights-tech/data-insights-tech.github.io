@@ -1,0 +1,81 @@
+---
+import ProfessionalLayout from "../layouts/ProfessionalLayout.astro";
+
+const focus = [
+  "Behavioral Health",
+  "Population Health",
+  "Health Equity & SDOH",
+  "Quality & Compliance",
+  "Program Planning & Evaluation",
+  "Data & Decision Support",
+  "Research Methods",
+  "Applied Statistics"
+];
+---
+
+<ProfessionalLayout
+  title="About Me"
+  eyebrow="Professional Profile"
+  description="Connecting public health, analytical thinking, program evaluation, and evidence-informed decision-making."
+>
+  <div class="professional-grid">
+    <article class="professional-card full">
+      <h2>Dana Hunter</h2>
+      <p>
+        My professional interests center on improving
+        population health outcomes through research,
+        data analysis, program planning, and quality improvement.
+      </p>
+      <p>
+        My background includes behavioral health peer support,
+        operational leadership, and quality-focused work.
+        I am particularly interested in translating evidence
+        into practical solutions that strengthen communities
+        and improve organizational performance.
+      </p>
+    </article>
+
+    <article class="professional-card">
+      <h2>Education</h2>
+      <h3>Master of Public Health</h3>
+      <p>Western Governors University</p>
+      <span class="tag">Graduate studies</span>
+
+      <h3>Bachelor of Science, Public Health</h3>
+      <p>Western Governors University · 2026</p>
+    </article>
+
+    <article class="professional-card">
+      <h2>Professional Credentials</h2>
+      <ul>
+        <li>Certified Peer Specialist — Mental Health</li>
+        <li>Forensic Peer Mentor</li>
+        <li>Georgia Notary Public</li>
+      </ul>
+    </article>
+
+    <article class="professional-card full">
+      <h2>Core Focus Areas</h2>
+      {focus.map(item => <span class="tag">{item}</span>)}
+    </article>
+
+    <article class="professional-card">
+      <h2>Professional Interests</h2>
+      <p>
+        Public health analytics, behavioral health systems,
+        healthcare quality, program management, and
+        evidence-based policy.
+      </p>
+      <a class="link" href="/projects/">Explore projects</a>
+    </article>
+
+    <article class="professional-card">
+      <h2>Research & Development</h2>
+      <p>
+        Applied biostatistics, reproducible research,
+        digital wellness, and population-level health outcomes.
+      </p>
+      <a class="link" href="/research/">Explore research</a>
+    </article>
+  </div>
+</ProfessionalLayout>

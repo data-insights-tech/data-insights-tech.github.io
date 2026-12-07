@@ -1,0 +1,75 @@
+---
+interface Props {
+  title: string;
+  data: Record<string, unknown>[];
+  layout?: Record<string, unknown>;
+}
+
+const { title, data, layout = {} } = Astro.props;
+---
+
+<div class="research-chart">
+  <div
+    class="plotly-chart"
+    role="region"
+    aria-label={title}
+    data-traces={JSON.stringify(data)}
+    data-layout={JSON.stringify(layout)}
+  ></div>
+</div>
+
+<script>
+  async function renderCharts() {
+    const charts = document.querySelectorAll<HTMLElement>(
+      ".plotly-chart:not([data-rendered])"
+    );
+
+    if (!charts.length) return;
+
+    const { default: Plotly } = await import("plotly.js-dist-min");
+
+    for (const chart of charts) {
+      chart.dataset.rendered = "true";
+
+      await Plotly.newPlot(
+        chart,
+        JSON.parse(chart.dataset.traces || "[]"),
+        {
+          paper_bgcolor: "transparent",
+          plot_bgcolor: "transparent",
+          font: { color: "#dedbeb" },
+          margin: { t: 30, r: 20, b: 45, l: 50 },
+          autosize: true,
+          ...JSON.parse(chart.dataset.layout || "{}")
+        },
+        {
+          responsive: true,
+          displaylogo: false,
+          scrollZoom: false,
+        displayModeBar: "hover",
+        modeBarButtonsToRemove: ["lasso2d", "select2d"],
+        toImageButtonOptions: {
+          format: "png",
+          filename: "data-insights-chart",
+          scale: 3
+        }
+        }
+      );
+    }
+  }
+
+  renderCharts();
+  document.addEventListener("astro:page-load", renderCharts);
+</script>
+
+<style>
+  .research-chart {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .plotly-chart {
+    width: 100%;
+    min-height: 160px;
+  }
+</style>
