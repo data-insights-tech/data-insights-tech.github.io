@@ -1,0 +1,345 @@
+<section class="advanced-calculator">
+  <h3>Advanced Statistical Analysis</h3>
+  <p>Select a statistical method and enter your observations.</p>
+
+  <label>
+    Statistical method
+    <select data-method>
+      <option value="welch">Independent samples — Welch's t-test</option>
+      <option value="paired">Paired samples t-test</option>
+      <option value="chi">Chi-square test of independence</option>
+      <option value="anova">One-way ANOVA</option>
+    </select>
+  </label>
+
+  <p data-help></p>
+
+  <label>
+    Observations or frequency counts
+    <textarea data-observations rows="6"></textarea>
+  </label>
+
+  <label>
+    Confidence level / significance threshold
+    <select data-confidence>
+      <option value="0.90">90% — alpha 0.10</option>
+      <option value="0.95" selected>95% — alpha 0.05</option>
+      <option value="0.99">99% — alpha 0.01</option>
+    </select>
+  </label>
+
+  <div class="actions">
+    <button type="button" data-run>Run analysis</button>
+    <button type="button" data-reset>Reset example</button>
+    <button type="button" data-copy>Copy results</button>
+  </div>
+
+  <p data-status role="status"></p>
+  <div class="results" aria-live="polite"></div>
+  <p data-interpretation></p>
+  <p data-assumptions></p>
+  <small>
+    Example values are illustrative. Calculations run locally
+    in your browser. Statistical significance does not establish
+    causation or practical importance.
+  </small>
+</section>
+
+<script>
+  import {
+    welchTTest,
+    pairedTTest,
+    chiSquareTest,
+    oneWayAnova
+  } from "../../lib/statistics/advanced";
+
+  const examples = {
+    welch: "12, 15, 14, 18, 16\n9, 11, 10, 13, 12",
+    paired: "72, 78, 81, 85, 88\n68, 72, 79, 80, 82",
+    chi: "30, 20\n15, 35",
+    anova: "12, 14, 16, 15\n18, 20, 19, 21\n24, 25, 23, 27"
+  };
+
+  const assumptions = {
+    welch: "Independent observations and approximately normal group distributions for small samples. Equal variances are not required.",
+    paired: "Observations must be correctly matched. Paired differences should be independent across pairs and approximately normal for small samples.",
+    chi: "Independent observations, mutually exclusive categories, and adequate expected cell frequencies.",
+    anova: "Independent observations, approximately normal within-group residuals, and comparable group variances."
+  };
+
+  const hypotheses = {
+    welch: "The population means are equal.",
+    paired: "The population mean paired difference is zero.",
+    chi: "The categorical variables are independent.",
+    anova: "All population group means are equal."
+  };
+
+  const labels: Record<string, string> = {
+    n: "Total observations",
+    n1: "Sample 1 size",
+    n2: "Sample 2 size",
+    mean1: "Sample 1 mean",
+    mean2: "Sample 2 mean",
+    pairs: "Number of pairs",
+    difference: "Mean difference",
+    se: "Standard error",
+    df: "Degrees of freedom",
+    t: "t-statistic",
+    p: "p-value",
+    lower: "CI lower bound",
+    upper: "CI upper bound",
+    effectSize: "Cohen's dz",
+    chiSquare: "Chi-square statistic",
+    cramersV: "Cramer's V",
+    minimumExpected: "Minimum expected count",
+    percentSmallExpected: "Expected counts below 5 (%)",
+    groups: "Number of groups",
+    ssBetween: "Between-group SS",
+    ssWithin: "Within-group SS",
+    dfBetween: "Between-group df",
+    dfWithin: "Within-group df",
+    msBetween: "Between-group MS",
+    msWithin: "Within-group MS",
+    f: "F-statistic",
+    etaSquared: "Eta squared"
+  };
+
+  function initializeAdvanced() {
+    document.querySelectorAll<HTMLElement>(
+      ".advanced-calculator:not([data-ready])"
+    ).forEach(container => {
+      container.dataset.ready = "true";
+
+      const method = container.querySelector<HTMLSelectElement>("[data-method]")!;
+      const input = container.querySelector<HTMLTextAreaElement>("[data-observations]")!;
+      const confidence = container.querySelector<HTMLSelectElement>("[data-confidence]")!;
+      const status = container.querySelector<HTMLElement>("[data-status]")!;
+      const help = container.querySelector<HTMLElement>("[data-help]")!;
+      const results = container.querySelector<HTMLElement>(".results")!;
+      const interpretation = container.querySelector<HTMLElement>("[data-interpretation]")!;
+      const notes = container.querySelector<HTMLElement>("[data-assumptions]")!;
+
+      let report = "";
+
+      function calculate() {
+        results.replaceChildren();
+        interpretation.textContent = "";
+        report = "";
+
+        try {
+          const selected = method.value as keyof typeof examples;
+          const level = Number(confidence.value);
+
+          const groups = input.value.trim()
+            .split(/\r?\n/)
+            .filter(line => line.trim())
+            .map(line =>
+              line.trim().split(/[\s,;]+/).map(Number)
+            );
+
+          if (
+            (selected === "welch" || selected === "paired") &&
+            groups.length !== 2
+          ) {
+            throw new Error("Enter exactly two rows of observations.");
+          }
+
+          let result: Record<string, number>;
+
+          switch (selected) {
+            case "welch":
+              result = welchTTest(groups[0], groups[1], level);
+              break;
+            case "paired":
+              result = pairedTTest(groups[0], groups[1], level);
+              break;
+            case "chi":
+              result = chiSquareTest(groups);
+              break;
+            default:
+              result = oneWayAnova(groups);
+          }
+
+          if (!Object.values(result).every(Number.isFinite)) {
+            throw new Error("Calculation exceeded numerical limits.");
+          }
+
+          const lines: string[] = [];
+
+          Object.entries(result).forEach(([key, value]) => {
+            const card = document.createElement("div");
+            card.className = "metric";
+
+            const label = document.createElement("span");
+            label.textContent = labels[key] || key;
+
+            const number = document.createElement("strong");
+            number.textContent =
+              key === "p" && value < 0.0001
+                ? "< 0.0001"
+                : Number(value.toFixed(4)).toString();
+
+            card.append(label, number);
+            results.append(card);
+            lines.push(`${label.textContent}: ${number.textContent}`);
+          });
+
+          const alpha = 1 - level;
+          const decision = result.p < alpha
+            ? "Reject the null hypothesis."
+            : "Fail to reject the null hypothesis.";
+
+          let message =
+            `Null hypothesis: ${hypotheses[selected]} ` +
+            `At alpha = ${alpha.toFixed(2)}: ${decision}`;
+
+          if (selected === "anova" && result.p < alpha) {
+            message += " At least one group mean differs. Post-hoc testing is needed to identify which groups differ.";
+          }
+
+          if (
+            selected === "chi" &&
+            (result.minimumExpected < 1 ||
+             result.percentSmallExpected > 20)
+          ) {
+            message += " Warning: expected frequencies are too small for a reliable chi-square approximation.";
+          }
+
+          interpretation.textContent = message;
+          notes.textContent = assumptions[selected];
+          status.textContent = "Analysis completed.";
+
+          report = [
+            method.selectedOptions[0].text,
+            ...lines,
+            message,
+            assumptions[selected]
+          ].join("\n");
+
+        } catch (error) {
+          status.textContent = error instanceof Error
+            ? error.message : "Unable to calculate.";
+        }
+      }
+
+      function reset() {
+        const selected = method.value as keyof typeof examples;
+        input.value = examples[selected];
+        help.textContent = selected === "chi"
+          ? "Enter one row of frequency counts per line."
+          : "Enter one sample or group per line. Separate observations with commas.";
+        notes.textContent = assumptions[selected];
+        calculate();
+      }
+
+      method.addEventListener("change", reset);
+      confidence.addEventListener("change", calculate);
+      container.querySelector("[data-run]")!
+        .addEventListener("click", calculate);
+      container.querySelector("[data-reset]")!
+        .addEventListener("click", reset);
+      container.querySelector("[data-copy]")!
+        .addEventListener("click", async () => {
+          if (!report) return;
+          try {
+            await navigator.clipboard.writeText(report);
+            status.textContent = "Results copied.";
+          } catch {
+            status.textContent = "Clipboard unavailable.";
+          }
+        });
+
+      reset();
+    });
+  }
+
+  initializeAdvanced();
+  document.addEventListener("astro:page-load", initializeAdvanced);
+</script>
+
+<style>
+  .advanced-calculator {
+    padding: 1.25rem;
+    border: 1px solid #a78bfa40;
+    border-radius: 12px;
+    background: #a78bfa05;
+    margin: 1.5rem 0;
+  }
+
+  label {
+    display: block;
+    margin: 12px 0;
+    font-size: .85rem;
+  }
+
+  textarea, select {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    border: 1px solid #a78bfa50;
+    border-radius: 8px;
+    background: #a78bfa0c;
+    color: inherit;
+    box-sizing: border-box;
+  }
+
+  option {
+    background: #191723;
+    color: white;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+  }
+
+  button {
+    padding: 10px 16px;
+    border: 1px solid #a78bfa;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  button[data-run] {
+    background: #a78bfa;
+    color: #111;
+    font-weight: 600;
+  }
+
+  .results {
+    display: grid;
+    grid-template-columns:
+      repeat(auto-fit, minmax(135px, 1fr));
+    gap: 8px;
+    margin: 16px 0;
+  }
+
+  .results :global(.metric) {
+    padding: 12px;
+    border: 1px solid #a78bfa25;
+    border-radius: 8px;
+    background: #a78bfa0c;
+  }
+
+  .results :global(span) {
+    display: block;
+    font-size: .75rem;
+    opacity: .8;
+  }
+
+  .results :global(strong) {
+    display: block;
+    font-size: 1.3rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  small, [data-assumptions] {
+    font-size: .8rem;
+    opacity: .8;
+  }
+</style>
