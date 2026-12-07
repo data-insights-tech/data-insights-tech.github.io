@@ -139,3 +139,66 @@ and differences among multiple group means. All initial values
 are illustrative examples for testing and education.
 
 <AdvancedCalculator />
+
+import ResearchResources from "../../components/research/ResearchResources.astro";
+
+## Reproducible Research
+
+These demonstration scripts calculate descriptive statistics
+from illustrative observations. They are not original research findings.
+
+<ResearchResources
+  title="Analysis Code and Results"
+  resources={[
+    {
+      title: "Python analysis",
+      description: "Reproducible descriptive statistics script.",
+      url: "/research/code/descriptive_analysis.py",
+      format: "PY"
+    },
+    {
+      title: "R analysis",
+      description: "Equivalent R script; execution validation pending.",
+      url: "/research/code/descriptive_analysis.R",
+      format: "R"
+    },
+    {
+      title: "Python results",
+      description: "Generated and validated statistical output.",
+      url: "/research/outputs/descriptive-results.json",
+      format: "JSON"
+    },
+    {
+      title: "Research documentation",
+      description: "Research workflow and reproducibility instructions.",
+      url: "/research/code/README.md",
+      format: "MD"
+    }
+  ]}
+/>
+
+<ResearchResources
+  title="Research Profiles"
+  resources={[
+    {
+      title: "ORCID",
+      url: "https://orcid.org/0009-0005-5626-0201"
+    },
+    {
+      title: "Open Science Framework",
+      url: "https://osf.io/dyzxw/"
+    },
+    {
+      title: "GitHub",
+      url: "https://github.com/data-insights-tech"
+    },
+    {
+      title: "Tableau Public",
+      url: "https://public.tableau.com/app/profile/data.insights.tech"
+    },
+    {
+      title: "Kaggle",
+      url: "https://www.kaggle.com/datainsightstech"
+    }
+  ]}
+/>
