@@ -144,7 +144,7 @@ const schema =
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <meta name="apple-mobile-web-app-title" content="Gianmarco Cavallo" />
+    <meta name="apple-mobile-web-app-title" content="Data Insights" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta content={Astro.generator} name="generator" />
     <title>{title}</title>
@@ -181,7 +181,7 @@ const schema =
     <meta content="summary_large_image" name="twitter:card" />
     <meta content={title} name="twitter:title" />
     <meta content={description} name="twitter:description" />
-    <meta name="twitter:creator" content={`@${SITE.author.twitterHandle}`} />
+    
     <meta
       content={image || `${Astro.url.origin}/og-image.png`}
       name="twitter:image"
@@ -193,16 +193,8 @@ const schema =
       set:html={JSON.stringify(schema)}
       type="application/ld+json"
     />
-    <script
-      defer
-      is:inline
-      src="https://cloud.umami.is/script.js"
-      data-website-id={import.meta.env.UMAMI_WEBSITE_ID}
-      data-domains={SITE.site.domain}></script>
-    <script
-      src="https://analytics.ahrefs.com/analytics.js"
-      data-key={import.meta.env.AHREFS_ANALYTICS_KEY}
-      async></script>
+    
+    
 
     <style is:inline set:html={buttonFrameVars}></style>
   </head>
@@ -223,16 +215,7 @@ const schema =
     {
       (!hideSoundToggle || !hideCompanion) && (
         <div class="fixed bottom-4 right-4 md:bottom-6 z-50 flex flex-col items-center gap-2">
-          {!onEvolution && (
-            <a
-              href="/evolution"
-              aria-label="See how this site evolved"
-              title="See how this site evolved"
-              class="chrome--ns w-9 h-9 flex items-center justify-center rounded-lg bg-darkslate-500 border border-darkslate-400 hover:border-primary-500 transition-all duration-200 text-white shadow-lg"
-            >
-              <Icon name="pixel-history" class="w-4 h-4" />
-            </a>
-          )}
+          
           {!hideSoundToggle && <StylePanel />}
           {!hideCompanion && <AvatarCompanion />}
           {!hideSoundToggle && (
