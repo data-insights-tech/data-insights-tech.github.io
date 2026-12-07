@@ -97,24 +97,49 @@ const focusAreas = [
 
     <section class="panel insights">
       <h2><ChartNoAxesColumnIncreasing size={27} /> Data Insights</h2>
-      <p>Interactive visualization preview</p>
+      <p>Short sleep and obesity risk</p>
       <ResearchChart
-        title="Interactive chart demonstration"
+        title="Obesity hazard ratios by sex"
         data={[{
-          x: [1, 2, 3, 4, 5, 6],
-          y: [12, 18, 15, 26, 23, 32],
-          type: "scatter",
-          mode: "lines+markers",
-          line: { color: "#b9a0ef", width: 3 },
-          marker: { size: 7 }
+          x: ["Men", "Women"],
+          y: [1.53, 1.63],
+          type: "bar",
+          marker: { color: ["#8b5cf6", "#c4b5fd"] },
+          error_y: {
+            type: "data",
+            symmetric: false,
+            array: [0.38, 0.52],
+            arrayminus: [0.30, 0.40],
+            visible: true
+          }
         }]}
         layout={{
-          height: 160,
-          xaxis: { title: { text: "Sample X" } },
-          yaxis: { title: { text: "Sample Y" } }
+          height: 200,
+          yaxis: {
+            title: { text: "Hazard ratio" },
+            range: [0, 2.4]
+          },
+          shapes: [{
+            type: "line",
+            xref: "paper",
+            x0: 0,
+            x1: 1,
+            y0: 1,
+            y1: 1,
+            line: { dash: "dot", color: "#a1a1aa" }
+          }]
         }}
       />
-      <small>Illustrative data — visualization test only.</small>
+      <small>
+        Published findings: Takahashi et al. (2025).
+        Less than 5 hours versus 6–7 hours of sleep.
+        Error bars represent 95% confidence intervals.
+      </small>
+      <p>
+        <a href="/research/sleep-duration-obesity/">
+          Explore research and methodology
+        </a>
+      </p>
     </section>
 
     <section class="panel focus">
