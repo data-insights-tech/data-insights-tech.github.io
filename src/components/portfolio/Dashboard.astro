@@ -16,7 +16,6 @@ import {
   Github,
   Settings
 } from "lucide-astro";
-import ThemeChangeCard from "../ThemeChangeCard.astro";
 
 const focusAreas = [
   "Behavioral Health",
@@ -85,13 +84,13 @@ const focusAreas = [
     <section class="panel research" id="research">
       <h2><TrendingUp size={27} /> Research & Analysis</h2>
       <small>FEATURED ACADEMIC RESEARCH</small>
-      <h3>Smartphone Usage and Obesity</h3>
+      <h3>Insufficient Sleep Duration and Obesity</h3>
       <p>Exploring the relationship between digital behavior
       and population health outcomes.</p>
       <div class="chips">
-        <span>Digital Health</span>
+        <span>Sleep Health</span>
         <span>Obesity</span>
-        <span>Behavioral Research</span>
+        <span>Biostatistics</span>
       </div>
     </section>
 
@@ -156,12 +155,13 @@ const focusAreas = [
       <div class="project-grid">
         <article>
           <small>PROGRAM PLANNING</small>
-          <h3>Bartow Pathways to Mental Wellness</h3>
+          <h3>
+          <a href="/projects/bartow-mental-wellness/">
+            Bartow Pathways to Mental Wellness
+          </a>
+        </h3>
         </article>
-        <article>
-          <small>DATA ANALYSIS</small>
-          <h3>Immunization Clinic Budget Analysis</h3>
-        </article>
+        
         <article>
           <small>POPULATION HEALTH</small>
           <h3>SDOH & Health Disparities</h3>
@@ -177,8 +177,14 @@ const focusAreas = [
     </section>
 
     <section class="panel resources" id="resources">
-      <h2><Settings size={27} /> Resources & Appearance</h2>
-      <ThemeChangeCard />
+      <h2><Settings size={27} /> Research & Analytical Tools</h2>
+      <p>
+        Explore statistical calculators, reproducible
+        analysis scripts, and public health data resources.
+      </p>
+      <a href="/resources/" class="action">
+        Explore resources →
+      </a>
     </section>
 
     <section class="panel contact" id="contact">

@@ -163,7 +163,7 @@ const schema = {
     <GridTransition />
     <slot />
     {
-      (!hideSoundToggle || !hideCompanion) && (
+      false && (
         <div class="fixed bottom-4 right-4 md:bottom-6 z-50 flex flex-col items-center gap-2">
           
           {!hideSoundToggle && <StylePanel />}
@@ -195,7 +195,7 @@ const schema = {
   import { SITE } from "../site-config";
 
   let disposeNineSlice: (() => void) | null = null;
-  let soundEnabled = localStorage.getItem("soundEnabled") !== "false";
+  let soundEnabled = false;
 
   const playCardHover = () => play(CARD_HOVER);
 
@@ -222,9 +222,9 @@ const schema = {
   }
 
   document.addEventListener("astro:page-load", () => {
-    soundEnabled = localStorage.getItem("soundEnabled") !== "false";
+    soundEnabled = false;
     updateToggleIcon();
-    attachCardSounds();
+
     disposeNineSlice?.();
     disposeNineSlice = initNineSliceFallback();
   });
