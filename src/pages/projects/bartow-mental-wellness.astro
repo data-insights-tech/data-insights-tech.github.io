@@ -1,0 +1,218 @@
+---
+import ProfessionalLayout from "../../layouts/ProfessionalLayout.astro";
+
+const logicModel = [
+  {
+    title: "Inputs",
+    items: [
+      "Program coordinator",
+      "Trained peer specialists",
+      "Educational materials",
+      "Prospective community partners"
+    ]
+  },
+  {
+    title: "Activities",
+    items: [
+      "Peer-led education",
+      "Individual service navigation",
+      "Referral coordination",
+      "Consent-based follow-up"
+    ]
+  },
+  {
+    title: "Outputs",
+    items: [
+      "12 education sessions",
+      "150 adults reached",
+      "60 navigation participants",
+      "3 proposed referral partners"
+    ]
+  },
+  {
+    title: "Outcomes",
+    items: [
+      "Improved mental health knowledge",
+      "Documented service connections",
+      "Improved navigation capacity",
+      "Potential longer-term access improvements"
+    ]
+  }
+];
+---
+
+<ProfessionalLayout
+  title="Bartow Pathways to Mental Wellness"
+  eyebrow="Program Planning · Academic Case Study"
+  description="A proposed community-based mental health education and service navigation program using PRECEDE–PROCEED."
+>
+  <div class="professional-grid">
+
+    <article class="professional-card full">
+      <span class="tag">Academic program proposal</span>
+      <span class="tag">Behavioral health</span>
+      <span class="tag">Health equity</span>
+      <h2>Program Overview</h2>
+      <p>
+        Bartow Pathways to Mental Wellness is a
+        proposed nonclinical community health promotion
+        program for adults in Bartow County, Georgia.
+        It combines peer-led mental health education
+        with individualized service navigation.
+      </p>
+      <p>
+        Dana Hunter · Public Health Program Planning
+        · Western Governors University · 2026
+      </p>
+      <p>
+        Proposed implementation: January–December 2027.
+        This project has not been represented as an
+        implemented or funded program.
+      </p>
+    </article>
+
+    <article class="professional-card">
+      <h2>Education Reach</h2>
+      <h3>150 adults</h3>
+      <p>Proposed annual target</p>
+    </article>
+
+    <article class="professional-card">
+      <h2>Service Navigation</h2>
+      <h3>60 adults</h3>
+      <p>Proposed annual target</p>
+    </article>
+
+    <article class="professional-card full">
+      <h2>Planning Framework</h2>
+      <h3>PRECEDE–PROCEED</h3>
+      <p>
+        The framework connects community needs,
+        behavioral and environmental determinants,
+        program implementation, and evaluation.
+        It was selected over Intervention Mapping
+        for its suitability to a county-level pilot
+        addressing knowledge and structural barriers.
+      </p>
+    </article>
+
+    <article class="professional-card">
+      <h2>SMART Goal 1</h2>
+      <p>
+        By December 31, 2027, reach at least 150 adults
+        through education, with at least 75% of
+        matched-assessment completers improving
+        knowledge scores by 20% or more.
+      </p>
+      <p>Deliver at least 12 peer-led sessions.</p>
+    </article>
+
+    <article class="professional-card">
+      <h2>SMART Goal 2</h2>
+      <p>
+        By December 31, 2027, assist at least 60 adults
+        with navigation, with at least 60% of participants
+        who have a complete 30-day observation period
+        documenting an appropriate service connection.
+      </p>
+      <p>
+        Establish referral procedures with at least
+        three partners by September 30, 2027.
+      </p>
+    </article>
+
+    <article class="professional-card full">
+      <h2>Program Logic Model</h2>
+      <p>Portfolio summary of the proposed program pathway.</p>
+
+      <div class="logic-grid">
+        {logicModel.map((stage) => (
+          <section class="logic-stage">
+            <h3>{stage.title}</h3>
+            <ul>
+              {stage.items.map((item) => <li>{item}</li>)}
+            </ul>
+          </section>
+        ))}
+      </div>
+
+      <p>
+        All participation counts and outcomes are
+        proposed targets, not observed results.
+      </p>
+    </article>
+
+    <article class="professional-card">
+      <h2>Stakeholder Engagement</h2>
+      <ul>
+        <li>Georgia DBHDD and regional partners</li>
+        <li>Bartow County community organizations</li>
+        <li>Local behavioral health providers</li>
+        <li>Trained peer specialists</li>
+      </ul>
+      <p>All partnerships are prospective.</p>
+    </article>
+
+    <article class="professional-card">
+      <h2>Evaluation Strategy</h2>
+      <ul>
+        <li>Attendance and participation tracking</li>
+        <li>Matched pre- and post-knowledge assessments</li>
+        <li>Referral and service connection records</li>
+        <li>Thirty-day follow-up</li>
+        <li>Aggregate outcome reporting</li>
+      </ul>
+    </article>
+
+    <article class="professional-card full">
+      <h2>Ethics and Health Equity</h2>
+      <p>
+        Participation and follow-up are voluntary.
+        The proposed program prioritizes confidentiality,
+        accessible education, participant autonomy,
+        secure records, and appropriate referral pathways.
+        Peer specialists do not diagnose or provide
+        clinical treatment.
+      </p>
+      <a class="link" href="/projects/">Back to projects</a>
+    </article>
+
+  </div>
+</ProfessionalLayout>
+
+<style>
+  .logic-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  .logic-stage {
+    border: 1px solid rgba(167,139,250,.35);
+    border-radius: 16px;
+    background: rgba(139,92,246,.08);
+    padding: 1rem;
+  }
+
+  .logic-stage h3 {
+    color: #a78bfa;
+    margin-bottom: 1rem;
+  }
+
+  .logic-stage li {
+    margin-bottom: .6rem;
+  }
+
+  @media(max-width: 900px) {
+    .logic-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media(max-width: 520px) {
+    .logic-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
