@@ -60,11 +60,8 @@ const current = Astro.url.pathname.replace(/\/+$/, "") || "/";
       <slot />
     </main>
 
-    <footer>
+    <footer style="text-align: center;">
       <p>© {new Date().getFullYear()} Dana Hunter · Data Insights</p>
-      <a href="https://github.com/Ladvace/astro-bento-portfolio">
-        Built with Astro Bento Portfolio
-      </a>
     </footer>
   </div>
 </BasicLayout>

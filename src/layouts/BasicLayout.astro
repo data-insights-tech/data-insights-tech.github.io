@@ -1,11 +1,11 @@
 ---
 import "../style.css";
-import { ClientRouter } from "astro:transitions";
+
 import { Icon } from "astro-icon/components";
 import { Font } from "astro:assets";
 import { SITE } from "../site-config";
 import AvatarCompanion from "../components/AvatarCompanion.astro";
-import GridTransition from "../components/GridTransition.astro";
+
 import StylePanel from "../components/StylePanel.astro";
 import { BUTTON_FRAME, cssVars } from "../lib/nine-slice";
 import { SHEET_BY_THEME } from "../lib/avatar-sprite.mjs";
@@ -97,7 +97,7 @@ const schema = {
     <Font cssVariable="--font-cabinet-grotesk" preload />
     <Font cssVariable="--font-satoshi" preload />
     <script is:inline set:html={headBootstrap} />
-    <ClientRouter />
+    
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -160,7 +160,7 @@ const schema = {
         }
       } catch {}
     </script>
-    <GridTransition />
+    
     <slot />
     {
       false && (

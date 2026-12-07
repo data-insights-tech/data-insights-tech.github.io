@@ -873,3 +873,123 @@ html .cursor-pointer {
 :disabled {
   cursor: var(--cursor-not-allowed);
 }
+
+
+/* DATA INSIGHTS PROFESSIONAL THEME */
+
+:root,
+html,
+body,
+body[class] {
+  --primary-100: #ede9fe;
+  --primary-200: #ddd6fe;
+  --primary-300: #c4b5fd;
+  --primary-400: #a78bfa;
+  --primary-500: #8b5cf6;
+  --primary-600: #7c3aed;
+  --primary-700: #6d28d9;
+  --primary-800: #5b21b6;
+  --primary-900: #4c1d95;
+  --cursor-default: default;
+  --cursor-pointer: pointer;
+  --cursor-text: text;
+  --cursor-not-allowed: not-allowed;
+  color-scheme: dark;
+}
+
+html {
+  background: #090e19;
+  cursor: default;
+}
+
+body,
+body[class] {
+  background:
+    radial-gradient(ellipse at 10% 20%,
+      #20384e, transparent 45%),
+    radial-gradient(ellipse at 95% 10%,
+      #302042, transparent 45%),
+    #090e19 !important;
+  color: #f5f3ff !important;
+  min-height: 100vh;
+}
+
+body::before,
+body[class]::before {
+  display: none !important;
+  content: none !important;
+}
+
+.professional-shell {
+  color: #f5f3ff !important;
+  width: min(1440px, 94%) !important;
+}
+
+.professional-shell :is(h1,h2,h3,h4,h5,h6) {
+  color: #f5f3ff !important;
+  text-shadow: none !important;
+}
+
+.professional-shell :is(p,li,td,th) {
+  color: #d8d5e5;
+}
+
+.professional-shell a {
+  color: #c4b5fd;
+}
+
+.professional-shell a:hover {
+  color: #ede9fe;
+}
+
+.professional-shell .professional-card {
+  background: rgba(255,255,255,0.045) !important;
+  border: 1px solid rgba(196,181,253,0.22);
+  border-radius: 18px;
+  color: #f5f3ff;
+}
+
+.professional-shell .tag {
+  color: #ddd6fe;
+  background: rgba(167,139,250,0.10);
+  border-color: rgba(167,139,250,0.25);
+}
+
+.professional-shell nav a {
+  color: #e5e1f0;
+}
+
+.professional-shell nav a[aria-current="page"] {
+  background: rgba(167,139,250,0.20);
+  color: #f5f3ff;
+}
+
+.professional-shell :is(input,textarea,select) {
+  background: #151b2b;
+  color: #f5f3ff;
+  border-color: #55516b;
+}
+
+.professional-shell :is(input,textarea)::placeholder {
+  color: #a9a4b8;
+}
+
+.professional-shell select option {
+  background: #151b2b;
+  color: #f5f3ff;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid #c4b5fd;
+  outline-offset: 4px;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none !important;
+}
+
