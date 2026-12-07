@@ -1,0 +1,55 @@
+---
+import ProfessionalLayout from "../layouts/ProfessionalLayout.astro";
+
+const projects = [
+  {
+    title: "Bartow Pathways to Mental Wellness",
+    type: "Academic program planning",
+    description: "A community-focused behavioral health program planning project using the PRECEDE–PROCEED framework.",
+    methods: ["Needs assessment", "Logic model", "Program evaluation"]
+  },
+  {
+    title: "Immunization Clinic Budget Analysis",
+    type: "Academic financial analysis",
+    description: "Application of public health budgeting and variance analysis to support financial decision-making.",
+    methods: ["Budgeting", "Variance analysis", "Resource allocation"]
+  },
+  {
+    title: "Social Determinants & Health Disparities",
+    type: "Academic public health analysis",
+    description: "Exploration of social and environmental determinants that influence health outcomes and equitable access.",
+    methods: ["Health equity", "Population health", "SDOH"]
+  },
+  {
+    title: "Data Insights Statistical Toolkit",
+    type: "Technical portfolio project",
+    description: "Browser-based statistical tools supporting descriptive analysis, regression, hypothesis testing, and reproducible research.",
+    methods: ["TypeScript", "Python", "Plotly", "Astro"],
+    href: "/resources/"
+  }
+];
+---
+
+<ProfessionalLayout
+  title="Selected Projects"
+  eyebrow="Applied Public Health"
+  description="A portfolio of academic and technical projects demonstrating public health planning, analytical methods, and evidence-informed solutions."
+>
+  <div class="professional-grid">
+    {projects.map(project => (
+      <article class="professional-card">
+        <span class="tag">{project.type}</span>
+        <h2>{project.title}</h2>
+        <p>{project.description}</p>
+        <div>
+          {project.methods.map(method => (
+            <span class="tag">{method}</span>
+          ))}
+        </div>
+        {project.href && (
+          <a class="link" href={project.href}>Explore toolkit</a>
+        )}
+      </article>
+    ))}
+  </div>
+</ProfessionalLayout>

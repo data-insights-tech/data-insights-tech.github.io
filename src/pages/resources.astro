@@ -1,0 +1,83 @@
+---
+import ProfessionalLayout from "../layouts/ProfessionalLayout.astro";
+import ResearchResources from "../components/research/ResearchResources.astro";
+import DescriptiveCalculator from "../components/statistics/DescriptiveCalculator.astro";
+import RegressionCalculator from "../components/statistics/RegressionCalculator.astro";
+import HypothesisCalculator from "../components/statistics/HypothesisCalculator.astro";
+import AdvancedCalculator from "../components/statistics/AdvancedCalculator.astro";
+---
+
+<ProfessionalLayout
+  title="Research Resources"
+  eyebrow="Tools and Reproducibility"
+  description="Interactive statistical tools, reproducible analysis scripts, and resources for public health research and data exploration."
+>
+  <div class="professional-grid">
+    <article class="professional-card full">
+      <h2>Statistical Analysis Toolkit</h2>
+      <p>
+        These educational calculators process observations
+        locally in your browser. Initial values are illustrative.
+        Review statistical assumptions before interpreting results.
+      </p>
+
+      <DescriptiveCalculator />
+      <RegressionCalculator />
+      <HypothesisCalculator />
+      <AdvancedCalculator />
+    </article>
+
+    <article class="professional-card full">
+      <ResearchResources
+        title="Reproducible Analysis"
+        resources={[
+          {
+            title: "Python analysis",
+            url: "/research/code/descriptive_analysis.py",
+            format: "PY"
+          },
+          {
+            title: "R analysis",
+            description: "Execution validation pending.",
+            url: "/research/code/descriptive_analysis.R",
+            format: "R"
+          },
+          {
+            title: "Illustrative analysis results",
+            url: "/research/outputs/descriptive-results.json",
+            format: "JSON"
+          },
+          {
+            title: "Research documentation",
+            url: "/research/code/README.md",
+            format: "MD"
+          }
+        ]}
+      />
+    </article>
+
+    <article class="professional-card full">
+      <ResearchResources
+        title="Public Health Data Sources"
+        resources={[
+          {
+            title: "CDC Data",
+            url: "https://data.cdc.gov/"
+          },
+          {
+            title: "CDC PLACES",
+            url: "https://www.cdc.gov/places/"
+          },
+          {
+            title: "U.S. Census Data",
+            url: "https://data.census.gov/"
+          },
+          {
+            title: "Georgia OASIS",
+            url: "https://oasis.state.ga.us/"
+          }
+        ]}
+      />
+    </article>
+  </div>
+</ProfessionalLayout>
