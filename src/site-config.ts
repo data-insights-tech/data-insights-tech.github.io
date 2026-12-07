@@ -10,7 +10,7 @@ export const SITE = {
     lastName: "Hunter",
     fullName: "Dana Hunter",
     shortName: "Dana",
-    jobTitle: "Data Analytics | Public Health | Research",
+    jobTitle: "Public Health | Data Analytics | Research",
     twitterHandle: "",
   },
   location: {

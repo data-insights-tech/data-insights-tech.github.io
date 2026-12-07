@@ -13,7 +13,6 @@ import { SHEET_BY_THEME } from "../lib/avatar-sprite.mjs";
 const buttonFrameVars = `:root{${cssVars(BUTTON_FRAME)}}`;
 
 const showsAvatar = Astro.url.pathname.replace(/\/+$/, "") === "";
-const onEvolution = Astro.url.pathname.replace(/\/+$/, "") === "/evolution";
 
 const headBootstrap = `
   try {
@@ -63,72 +62,32 @@ const {
 } = Astro.props;
 const image = `${Astro.url.origin}/og-image.png`;
 
-const schema =
-  page !== "blog"
-    ? {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        name: SITE.author.fullName,
-        url: Astro.url.origin,
-        sameAs: [
-          SITE.links.linkedin,
-          SITE.links.github,
-          SITE.links.dribbble,
-          SITE.links.behance,
-        ],
-        image: `${Astro.url.origin}/og-image.png`,
-        jobTitle: SITE.author.jobTitle,
-        knowsAbout: [
-          "JavaScript",
-          "React",
-          "Astro",
-          "Solid.js",
-          "Svelte",
-          "Node.js",
-          "User Experience",
-          "Web Development",
-        ],
-        worksFor: {
-          "@type": "Organization",
-          name: "Self-Employed",
-          address: {
-            "@type": "PostalAddress",
-            addressLocality: SITE.location.countryName,
-            addressCountry: SITE.location.countryCode,
-          },
-        },
-        nationality: {
-          "@type": "Country",
-          name: SITE.location.countryName,
-        },
-      }
-    : {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        mainEntityOfPage: {
-          "@type": "WebPage",
-          "@id": Astro.url.href,
-        },
-        headline: title || title,
-        description: description || title,
-        image: `${Astro.url.origin}/og-image.png`,
-        author: {
-          "@type": "Person",
-          name: SITE.author.shortName,
-          url: Astro.url.origin,
-          sameAs: [SITE.links.linkedin, SITE.links.github],
-        },
-        publisher: {
-          "@type": "Organization",
-          name: SITE.author.shortName,
-          logo: {
-            "@type": "ImageObject",
-            url: `${Astro.url.origin}/og-image.png`,
-          },
-        },
-        datePublished: pubDate || new Date().toISOString(),
-        dateModified: pubDate || new Date().toISOString(),
-      };
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: SITE.author.fullName,
+  url: SITE.site.url,
+  jobTitle: SITE.author.jobTitle,
+  sameAs: [
+    SITE.links.linkedin,
+    SITE.links.github,
+    SITE.links.orcid,
+    SITE.links.tableau,
+    SITE.links.kaggle,
+    SITE.links.osf
+  ].filter(Boolean),
+  knowsAbout: [
+    "Public Health",
+    "Data Analytics",
+    "Biostatistics",
+    "Population Health",
+    "Behavioral Health",
+    "Health Equity",
+    "Program Planning and Evaluation",
+    "Quality and Compliance",
+    "Research Methods"
+  ]
+};
 ---
 
 <!doctype html>
@@ -157,35 +116,26 @@ const schema =
     />
     <meta name="theme-color" content="#171717" />
     <meta name="author" content={SITE.author.fullName} />
-    <meta
-      name="keywords"
-      content={`full stack developer, web developer, React, Astro, Solid.js, Svelte, freelance developer, ${SITE.location.countryName}, UX, animations, micro-interactions`}
-    />
+    <meta name="keywords" content="Dana Hunter, public health, data analytics, biostatistics, population health, behavioral health, health equity, program evaluation, research, quality improvement" />
     <meta
       content={page === "blog" ? "article" : "website"}
       property="og:type"
     />
     <meta content={title} property="og:title" />
     <meta content={description} property="og:description" />
-    <meta content={Astro.url.origin} property="og:url" />
-    <meta property="og:site_name" content={SITE.author.fullName} />
+    <meta content={Astro.url.href} property="og:url" />
+    <meta property="og:site_name" content="Data Insights" />
     <meta property="og:locale" content="en_US" />
-    <meta
-      content={image || `${Astro.url.origin}/og-image.png`}
-      property="og:image"
-    />
-    <meta property="og:image:alt" content={description} />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta content="summary_large_image" name="twitter:card" />
+    
+    
+    
+    
+    
+    <meta content="summary" name="twitter:card" />
     <meta content={title} name="twitter:title" />
     <meta content={description} name="twitter:description" />
     
-    <meta
-      content={image || `${Astro.url.origin}/og-image.png`}
-      name="twitter:image"
-    />
+    
 
     <link href={Astro.url.href} rel="canonical" />
     <script

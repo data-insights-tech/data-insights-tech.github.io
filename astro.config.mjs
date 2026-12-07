@@ -15,7 +15,7 @@ import mdx from "@astrojs/mdx";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 
-const envSiteUrl = process.env.SITE_URL ?? "https://data-insights.tech/";
+const envSiteUrl = process.env.SITE_URL ?? "https://data-insights-tech.github.io/";
 const site = envSiteUrl.endsWith("/") ? envSiteUrl : `${envSiteUrl}/`;
 const siteNoTrailingSlash = site.endsWith("/") ? site.slice(0, -1) : site;
 
